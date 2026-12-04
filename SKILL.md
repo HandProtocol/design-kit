@@ -1,0 +1,99 @@
+---
+name: design-kit
+description: "A design toolbox built from the 'design god' repos (Chase AI, Nov 2026): getdesign.md brand DESIGN.md library (84 brands: Stripe, Linear, Notion, Airbnb…), a Mobbin-style capture library of real sites and flows (screens, pattern tags, measured tokens, DESIGN.md drafts, local gallery), a blind Awwwards-style jury score, site clone/remix, Oil Motion scroll-video, code-made animation, and a router to the right anti-slop builder (Impeccable, Taste Skill, Hallmark). Use when asked to: make it look like <brand>, write or extract a DESIGN.md, give an app/backend/admin a design system, scrape or capture a site's design or flows, build a design inspiration library, 'like Mobbin', score or roast a site, clone a site as a template, scroll-driven video, or 'use the goodies / design repos'."
+---
+
+# design-kit
+
+One entry point for the design goodies. Most of the heavy tools are vendored, not installed, so
+they don't fight over triggers. This file says which one fits the job, and how to run it on this machine.
+
+> **Local profile first.** If a `local/` folder exists next to this file, read `local/README.md` before
+> anything else: it adds this team's apps, clients and voice rules on top of the generic kit, and its
+> rules win where they are more specific. Manage it with `node $K/profile.mjs status` (also `export`,
+> `import`, `check`, `hooks`). `local/` is git-ignored and never published.
+
+- **Kit (vendored repos):** `~/.claude/design-kit/vendor/<repo>`, cloned by `./install.sh`. Update all of them with `node $K/getdesign.mjs update` (then `./install.sh --patch` to re-apply the no-sandbox patch).
+- **Scripts:** `$K` = `~/.claude/skills/design-kit/scripts`
+- **Library (captures, jury evidence):** `~/design-library/` (override with `DESIGN_LIBRARY`). Never in a repo: third-party screens are reference, not for publishing.
+- **Browser:** every tool launches Chromium with the sandbox off, so the Bash call needs `dangerouslyDisableSandbox: true`.
+
+## Pick the tool (30 seconds)
+
+| The ask | Use | Where |
+|---|---|---|
+| "Make it look like Stripe / Linear / Notion…" or "give it a real design language" | **getdesign.md** → a DESIGN.md in the project, then build with Impeccable | `getdesign.mjs`, [reference/design-md.md](reference/design-md.md) |
+| A design system for **your own apps and backends** (product app, admin console, operator dashboard, client CMS) | **Scout your app** → DESIGN.draft.md → our DESIGN.md → Impeccable `audit`/`polish` against it | [reference/our-apps.md](reference/our-apps.md) |
+| "Scrape sites like Mobbin", inspiration, competitor flows | **Scout** (capture + flows + gallery) | `scout.mjs`, [reference/scout.md](reference/scout.md) |
+| Improve a site that **exists** (pick an element, see versions A/B/C) | **Impeccable** (installed skill; `live` mode is the browser editor) | `/impeccable` |
+| A **new** site, photo-led, furthest from average | **Taste Skill** rules (place / product / service / software kinds) | [reference/builders.md](reference/builders.md) |
+| A new site from a **catalog of 50 themes**, or `redesign`/`audit` by name | **Hallmark** | [reference/builders.md](reference/builders.md) |
+| Award-level showpiece (portfolio, launch) | **/awwwards** build, then **/jury** must pass | [reference/builders.md](reference/builders.md) |
+| "Score / roast / is this good?" for any URL or build | **/jury** (blind critic, evidence-only) | [reference/jury.md](reference/jury.md) |
+| "I love this site, make it ours" | **/clone-site** → **/remix-site** | [reference/clone.md](reference/clone.md) |
+| Scroll-scrubbed video, cursor-following subject, product explode | **Oil Motion** | [reference/motion.md](reference/motion.md) |
+| An explainer/promo video made entirely in code | **Animate** (or HyperFrames, installed) | [reference/motion.md](reference/motion.md) |
+| Premium micro-components (buttons, nav, text effects, backgrounds) | **React Bits** (shadcn registry) or **cinematicux** (installed, GSAP, no build) | [reference/motion.md](reference/motion.md) |
+| 3D: a working machine, a house from a sketch, a Blender model on the web | **AnyMachine / Blueprint / Blender-to-Web** + `threejs-3d` | [reference/motion.md](reference/motion.md) |
+
+## The fast paths
+
+**Borrow a brand's design language**
+```bash
+node $K/getdesign.mjs list fintech          # or: list, list dark, list warm
+node $K/getdesign.mjs show stripe           # palette swatches, fonts, radii, file path
+node $K/getdesign.mjs use stripe            # → design/reference/stripe.DESIGN.md (never clobbers DESIGN.md)
+```
+Then write the project's **own** DESIGN.md from it (blend two references, swap in the brand's
+colours and type), and build with `/impeccable`, which reads DESIGN.md as its context.
+
+**Capture a site (Mobbin-style)**
+```bash
+node $K/scout.mjs capture https://example.com --pages 8 --tags booking,wellness
+node $K/scout.mjs flow my-flow.json          # scripted journey, one screen per step
+node $K/scout.mjs list                        # what the library holds
+xdg-open ~/design-library/index.html          # the gallery: grid, flows, pattern chips, swatches
+```
+Every capture writes `tokens-<w>.json` plus a `DESIGN.draft.md` (Stitch format, measured values, prose TODOs).
+
+**Score a site blind**
+```bash
+cd ~/.cache/design-kit   # Playwright resolves from here
+J=~/.claude/design-kit/vendor/awwwards-jury/jury/scripts
+node $J/shoot.mjs <url> --crawl --nav --out ~/design-library/_jury/<host>/shots
+node $J/audit.mjs <url> > ~/design-library/_jury/<host>/audit.txt
+```
+Then a **fresh subagent** scores from the evidence alone (brief in [reference/jury.md](reference/jury.md)).
+
+## Rules
+
+1. **Borrow the system, never the brand.** A reference DESIGN.md lends colour logic, type scale, spacing
+   and component grammar. Never a logo, name, copy, photograph or signature effect. Client sites use the client's real assets.
+2. **Measured beats guessed.** Values come from computed styles (scout, clone-site probes), not from
+   reading CSS or eyeballing screenshots. Mark anything inferred.
+3. **No invented facts** on any page: no testimonials, metrics, logos or prices that aren't real (Hallmark floor 8, Taste house rules).
+4. **Scout politely.** robots.txt is honoured (`--no-robots` only on sites we own), one page type at a time
+   with a delay, at most 40 pages. **Flows on third-party sites never submit a form, create an account or
+   send a message.** Stop at the screen before the submit. Fill with `*@example.com`. Logged-in capture
+   (`--storage`) only on our own apps.
+5. **Blind means blind.** A critic that saw the code, the DESIGN.md or the pitch scores the intent. If you built
+   the page in this conversation, the score goes to a fresh subagent or it's labelled a self-score.
+6. **Reduced motion, focus states and a phone layout are the floor**, never polish for later.
+7. **The team's voice rules still apply to any copy** (brand framing, banned words per client). They live in the local profile (`local/rules.md`), not in this public kit.
+
+## Vendored repos (all MIT except Impeccable, Apache-2.0)
+
+| Repo | Folder | What it gives |
+|---|---|---|
+| VoltAgent/awesome-design-md (getdesign.md) | `awesome-design-md` | 84 brand DESIGN.md files, Stitch format |
+| cth9191/site-clone | `site-clone` | clone-site, dom-clone, shader-extract, remix-site; the probes scout uses |
+| juliobsz/skills | `awwwards-jury` | /awwwards builder + /jury critic (browser.mjs patched: no sandbox) |
+| Leonxlnx/taste-skill | `taste-skill` | Taste Skill 2.5 rules, dealers, gate, photo library |
+| Nutlope/hallmark | `hallmark` | 50 themes, the Floor, sloplint, redesign/audit |
+| oil-oil/oil-motion | `oil-motion` | video/frames → scroll/pointer-driven web animation |
+| cth9191/animate | `animate` | procedural canvas animation → MP4 |
+| pbakaus/impeccable | `impeccable` | upstream 4.13 (an installed `/impeccable` may be older; see builders.md to upgrade) |
+
+Not vendored (large; clone on demand): React Bits (`DavidHDev/react-bits`), AnyMachine (`apekshik/anymachine`),
+Blender to Web (`cth9191/blender-to-web`), Blueprint (`Nyxera0x/blueprint`).
+Source video: "Seriously, Watch This Before You Design Anything With Claude Again", Chase AI, 2026-11-29.

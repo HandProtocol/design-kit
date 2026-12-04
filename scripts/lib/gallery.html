@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design library</title>
+<style>
+  :root { --bg:#0e0e0c; --panel:#171714; --line:#2a2925; --ink:#ecebe6; --mute:#9a978d; --hi:#e8c468; --r:10px; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { position:sticky; top:0; z-index:5; display:flex; gap:16px; align-items:center; padding:14px 24px; background:rgba(14,14,12,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  header h1 { font-size:15px; margin:0; letter-spacing:.02em; font-weight:600; }
+  header h1 span { color:var(--mute); font-weight:400; }
+  input[type=search] { flex:0 1 320px; background:var(--panel); border:1px solid var(--line); color:var(--ink); border-radius:999px; padding:8px 14px; font:inherit; }
+  input[type=search]:focus-visible, button:focus-visible, a:focus-visible { outline:2px solid var(--hi); outline-offset:2px; }
+  .seg { display:flex; gap:4px; margin-left:auto; }
+  .seg button, .chip { background:var(--panel); color:var(--mute); border:1px solid var(--line); border-radius:999px; padding:6px 12px; font:inherit; font-size:12px; cursor:pointer; transition:color .15s, border-color .15s, background .15s; }
+  .seg button[aria-pressed=true], .chip[aria-pressed=true] { color:#111; background:var(--hi); border-color:var(--hi); }
+  .seg button:hover, .chip:hover { color:var(--ink); border-color:#4a4840; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; padding:14px 24px 4px; }
+  main { padding:18px 24px 64px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:18px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; cursor:pointer; text-align:left; color:inherit; padding:0; font:inherit; transition:transform .18s, border-color .18s; }
+  .card:hover { transform:translateY(-2px); border-color:#4a4840; }
+  .shot { aspect-ratio:16/10; background:#222 center top/cover no-repeat; border-bottom:1px solid var(--line); }
+  .shot.m { aspect-ratio:390/844; }
+  .meta { padding:12px 14px 14px; display:grid; gap:6px; }
+  .meta b { font-size:14px; }
+  .sub { color:var(--mute); font-size:12px; }
+  .sw { display:flex; gap:3px; }
+  .sw i { width:16px; height:16px; border-radius:4px; border:1px solid rgba(255,255,255,.12); }
+  .tags { display:flex; flex-wrap:wrap; gap:4px; }
+  .tags em { font-style:normal; font-size:11px; color:var(--mute); border:1px solid var(--line); border-radius:999px; padding:1px 8px; }
+  .detail h2 { margin:6px 0 2px; font-size:22px; }
+  .back { margin-bottom:12px; }
+  .row { display:grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap:14px; align-items:start; padding:18px 0; border-top:1px solid var(--line); }
+  .row img, .strip img { width:100%; display:block; border-radius:8px; border:1px solid var(--line); cursor:zoom-in; background:#222; }
+  .row h3 { grid-column:1/-1; margin:0; font-size:13px; font-weight:600; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .row h3 a { color:var(--mute); font-weight:400; }
+  .strip { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(180px, 220px); gap:12px; overflow-x:auto; padding:8px 0 16px; }
+  .strip figure { margin:0; }
+  .strip figcaption { font-size:12px; color:var(--mute); padding-top:6px; }
+  .links a { color:var(--hi); margin-right:14px; font-size:13px; }
+  dialog { padding:0; border:0; background:transparent; max-width:96vw; max-height:96vh; }
+  dialog::backdrop { background:rgba(0,0,0,.85); }
+  dialog img { max-width:96vw; max-height:none; display:block; }
+  dialog .wrap { max-height:94vh; overflow:auto; border-radius:8px; }
+  .empty { color:var(--mute); padding:60px 0; text-align:center; }
+  @media (max-width:700px){ header{flex-wrap:wrap} .seg{margin-left:0} .row{grid-template-columns:1fr 1fr} }
+  @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<header>
+  <h1>Design library <span id="count"></span></h1>
+  <input type="search" id="q" placeholder="Search sites, pages, tags, fonts…" aria-label="Search">
+  <div class="seg" role="group" aria-label="Preview">
+    <button type="button" data-view="desktop" aria-pressed="true">Desktop</button>
+    <button type="button" data-view="mobile" aria-pressed="false">Mobile</button>
+    <button type="button" data-view="flows" aria-pressed="false">Flows</button>
+  </div>
+</header>
+<div class="chips" id="chips" aria-label="Filter by pattern"></div>
+<main id="main"></main>
+<dialog id="lb"><div class="wrap"><img id="lbimg" alt=""></div></dialog>
+<script>
+const DATA = /*__DATA__*/[];
+const S = { q: '', tag: null, view: 'desktop', open: null };
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const url = (c, f) => f ? encodeURI(c.dir + '/' + f) : '';
+const widthOf = (c, kind) => { const ws = (c.widths || []).map(Number); return kind === 'mobile' ? Math.min(...ws) : Math.max(...ws); };
+function homeShot(c, kind) { const p = c.pages?.[0]; const s = p?.shots?.[widthOf(c, kind)]; return s?.top ? url(c, s.top) : (c.flow?.steps?.find((x) => x.shot) ? url(c, c.flow.steps.find((x) => x.shot).shot) : ''); }
+function matches(c) {
+  const hay = [c.name, c.host, ...(c.tagsAll || []), ...(c.fonts || []), ...(c.pages || []).map((p) => p.title + ' ' + p.type), c.flow?.name].join(' ').toLowerCase();
+  return (!S.q || hay.includes(S.q)) && (!S.tag || (c.tagsAll || []).includes(S.tag)) && (S.view !== 'flows' || c.flow);
+}
+function chips() {
+  const counts = {}; DATA.forEach((c) => (c.tagsAll || []).forEach((t) => counts[t] = (counts[t] || 0) + 1));
+  $('#chips').innerHTML = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([t, n]) => `<button class="chip" type="button" data-tag="${esc(t)}" aria-pressed="${S.tag === t}">${esc(t)} <span>${n}</span></button>`).join('');
+}
+function grid() {
+  const list = DATA.filter(matches);
+  $('#count').textContent = `· ${list.length} of ${DATA.length}`;
+  if (!DATA.length) return `<p class="empty">Nothing captured yet. Run <code>node scout.mjs capture &lt;url&gt;</code>.</p>`;
+  if (S.view === 'flows') return list.map(flowBlock).join('') || `<p class="empty">No flows match.</p>`;
+  return `<div class="grid">${list.map((c, i) => `
+    <button class="card" type="button" data-open="${DATA.indexOf(c)}">
+      <div class="shot ${S.view === 'mobile' ? 'm' : ''}" style="background-image:url('${homeShot(c, S.view)}')"></div>
+      <div class="meta"><b>${esc(c.name)}</b>
+        <span class="sub">${esc(c.host)} · ${(c.date || '').slice(0, 10)} · ${c.pages?.length || 0} pages${c.flow ? ` · flow (${c.flow.steps.length})` : ''}${c.fonts?.length ? ' · ' + esc(c.fonts.join(', ')) : ''}</span>
+        <span class="sw">${(c.swatches || []).map((h) => `<i style="background:${esc(h)}" title="${esc(h)}"></i>`).join('')}</span>
+        <span class="tags">${(c.tagsAll || []).slice(0, 8).map((t) => `<em>${esc(t)}</em>`).join('')}</span>
+      </div></button>`).join('')}</div>`;
+}
+function flowBlock(c) {
+  const f = c.flow; if (!f) return '';
+  const byW = {}; f.steps.filter((s) => s.shot).forEach((s) => (byW[s.width] = byW[s.width] || []).push(s));
+  return `<section class="row" style="grid-template-columns:1fr"><h3>${esc(c.name)} — ${esc(f.name)} <a href="${esc(f.start)}" target="_blank" rel="noopener">${esc(f.start)}</a></h3>
+    ${Object.entries(byW).map(([w, steps]) => `<div class="strip">${steps.map((s) => `<figure><img loading="lazy" src="${url(c, s.shot)}" alt="${esc(s.label)}" data-full="${url(c, s.shot)}"><figcaption>${s.i}. ${esc(s.label)}${s.tags?.length ? ' · ' + esc(s.tags.join(', ')) : ''}</figcaption></figure>`).join('')}</div>`).join('')}
+    ${f.steps.filter((s) => s.error).map((s) => `<p class="sub">stopped at ${esc(s.label)}: ${esc(s.error)}</p>`).join('')}</section>`;
+}
+function detail(c) {
+  const dW = widthOf(c, 'desktop'), mW = widthOf(c, 'mobile');
+  return `<div class="detail"><button class="chip back" type="button" data-back>← All captures</button>
+    <h2>${esc(c.name)}</h2><p class="sub">${esc(c.url)} · ${(c.date || '').slice(0, 16).replace('T', ' ')}</p>
+    <p class="links">${c.hasDesign ? `<a href="${url(c, 'DESIGN.draft.md')}">DESIGN.draft.md</a>` : ''}${c.swatches ? `<a href="${url(c, 'tokens-' + dW + '.json')}">tokens ${dW}</a>` : ''}<a href="${url(c, 'capture.json')}">capture.json</a></p>
+    <p class="sw">${(c.swatches || []).map((h) => `<i style="background:${esc(h)};width:28px;height:28px" title="${esc(h)}"></i>`).join('')}</p>
+    ${(c.pages || []).map((p) => { const d = p.shots?.[dW], m = p.shots?.[mW]; return `<section class="row">
+      <h3>${esc(p.type)} <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title || p.url)}</a> <span class="tags">${(p.tags || []).map((t) => `<em>${esc(t)}</em>`).join('')}</span></h3>
+      <div>${d?.top ? `<img loading="lazy" src="${url(c, d.top)}" data-full="${url(c, d.full || d.top)}" alt="${esc(p.type)} desktop">` : `<p class="sub">${esc(d?.error || 'no desktop shot')}</p>`}</div>
+      <div>${m?.top && mW !== dW ? `<img loading="lazy" src="${url(c, m.top)}" data-full="${url(c, m.full || m.top)}" alt="${esc(p.type)} mobile">` : ''}</div></section>`; }).join('')}
+    ${flowBlock(c)}</div>`;
+}
+function render() {
+  chips();
+  document.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === S.view));
+  $('#main').innerHTML = S.open != null ? detail(DATA[S.open]) : grid();
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-open],[data-back],[data-tag],[data-view],[data-full]'); if (!t) return;
+  if (t.dataset.open) { S.open = +t.dataset.open; scrollTo(0, 0); }
+  else if (t.hasAttribute('data-back')) S.open = null;
+  else if (t.dataset.tag) { S.tag = S.tag === t.dataset.tag ? null : t.dataset.tag; S.open = null; }
+  else if (t.dataset.view) { S.view = t.dataset.view; S.open = null; }
+  else if (t.dataset.full) { $('#lbimg').src = t.dataset.full; $('#lb').showModal(); return; }
+  render();
+});
+$('#lb').addEventListener('click', () => $('#lb').close());
+$('#q').addEventListener('input', (e) => { S.q = e.target.value.trim().toLowerCase(); S.open = null; render(); });
+render();
+</script>
+</body>
+</html>

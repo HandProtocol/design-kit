@@ -1,0 +1,11 @@
+{
+  "name": "pricing journey",
+  "start": "https://linear.app/",
+  "widths": [390, 1440],
+  "steps": [
+    { "click": "a[href='/pricing']", "label": "pricing", "optional": true },
+    { "scroll": 900, "label": "plans" },
+    { "scroll": 1400, "label": "compare" },
+    { "goto": "/customers", "label": "customers" }
+  ]
+}

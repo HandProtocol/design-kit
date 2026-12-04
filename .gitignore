@@ -1,0 +1,19 @@
+# Private local profile (client and team details). Never published; see scripts/profile.mjs.
+local/
+local-backups/
+design-kit-profile-*.json
+design-kit-profile-*.json.gz
+*.dkprofile.json
+
+# Dependencies and vendored repos (install.sh clones them outside the kit)
+node_modules/
+vendor/
+
+# Captures and jury evidence: third-party screens, never published
+design-library/
+captures/
+_jury/
+_state/
+*.storage.json
+
+.DS_Store

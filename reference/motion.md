@@ -1,0 +1,35 @@
+# Motion, components and 3D
+
+## Oil Motion: video or frames → interaction (`~/.claude/design-kit/vendor/oil-motion`)
+Docs are Chinese (`README.en.md` is English). For **existing footage** no API key or generation is needed:
+the local path is analyse → cut a stable timeline → encode for seeking → bind to an input (scroll, pointer,
+drag, touch, tilt). Key ideas: `scrub` (input = timeline position) vs `segment-play` (input picks the next
+state, the clip plays) vs `autonomous`; the background belongs to the video when camera/light continuity
+matters; reduced motion = a still per state. Read `references/runtime.md`, `optimization.md`,
+`baked-video.md`, `qa.md`; `scripts/compile_scroll_video.py` (Pillow + ffmpeg) prepares the media.
+New footage (AI-generated keyframes and clips) costs money with whichever generation provider you use: ask before spending.
+
+**Worked pattern (land flythroughs scrubbed by scroll):** a hand-rolled rAF scrubber. Encodes: keyframe every
+5–6 frames (all-intra was ~8 MB a clip), 1280×720 for desktop and a 480×720 centre crop for phones (6.8 MB /
+3.0 MB total for three clips). iOS is primed with play/pause on first touch. Chapter text is real page text
+over a fixed stage. Keep a `REPORT.md` next to the page with the encode settings. A local profile can point
+to your own worked examples (`local/examples.md`).
+
+## Animate: animation made entirely in code (`~/.claude/design-kit/vendor/animate`)
+One `<canvas>`, deterministic frame by frame, rendered to MP4 with headless Chrome + ffmpeg. Styles: cut
+paper, crosshatch, riso, sketchbook, math (manim-like), pixel, isometric, or one matched to references.
+Gated workflow: intake → story beats → look frames → storyboard → build → measured delivery checks. Its
+output can feed Oil Motion (render in code, then scrub it on a page). For brand promos, HyperFrames
+works too, and any code-made music tool can provide a score.
+
+## Components
+- **React Bits** (`DavidHDev/react-bits`, 200+ animated components, MIT): via the shadcn registry,
+  e.g. `npx shadcn@latest add https://reactbits.dev/r/<Component>-TS-TW` in a React + Tailwind project (check
+  the exact URL on reactbits.dev first). Tune speed, intensity and colour to the DESIGN.md tokens so it reads native.
+- **cinematicux** (installed): 30 single-file GSAP + ScrollTrigger modules, no build step. The plain-HTML option.
+
+## 3D
+- **AnyMachine** (`apekshik/anymachine`): prompt or reference image → a working Blender machine (hinges, legs, hydraulics), via Blender MCP or headless Python.
+- **Blueprint** (`Nyxera0x/blueprint`): a floor plan or sketch → a walkable Blender house. Fits land and building projects (model in Blender first).
+- **Blender to Web** (`cth9191/blender-to-web`): a Blender asset → Three.js on the page, interactive. Pair with `threejs-3d` (installed).
+Clone on demand with `git clone --depth 1` into `~/.claude/design-kit/vendor/` (they're large); read the SKILL.md before running anything.
