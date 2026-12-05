@@ -17,3 +17,11 @@ _state/
 *.storage.json
 
 .DS_Store
+
+# secrets (2026-12-05 sweep)
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
