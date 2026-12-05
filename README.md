@@ -49,6 +49,7 @@ an update, and `git -C … checkout -- .` removes it.
 | Improve a site that exists | Impeccable (`live` mode: variants A/B/C in the browser) | [builders.md](reference/builders.md) |
 | A new site, photo-led, furthest from average | Taste Skill | [builders.md](reference/builders.md) |
 | A new site from a catalog of 50 themes | Hallmark | [builders.md](reference/builders.md) |
+| A new landing page designed as pictures first, then built to match | Pictures first (Meng To) + MengTo/Skills | [image-first.md](reference/image-first.md) |
 | An award-level showpiece | /awwwards, then /jury must pass | [builders.md](reference/builders.md) |
 | "Score / roast this site" | /jury (blind critic, evidence only) | [jury.md](reference/jury.md) |
 | "I love this site, make it ours" | /clone-site → /remix-site | [clone.md](reference/clone.md) |
@@ -112,7 +113,11 @@ keeps its own licence.
 
 Mentioned, not cloned (large; clone on demand): [React Bits](https://github.com/DavidHDev/react-bits),
 [AnyMachine](https://github.com/apekshik/anymachine), [Blender to Web](https://github.com/cth9191/blender-to-web),
-[Blueprint](https://github.com/Nyxera0x/blueprint).
+[Blueprint](https://github.com/Nyxera0x/blueprint), [MengTo/Skills](https://github.com/MengTo/Skills) (MIT; sparse-clone
+the folders you need, see [image-first.md](reference/image-first.md)).
+
+The pictures-first workflow in [image-first.md](reference/image-first.md) comes from the video **"How I Design
+Landing Pages With AI Now: Pictures First, Then Code"** by Meng To (DesignCode, 2026-12-03).
 
 `scripts/lib/tokens-probe.js` is copied from cth9191/site-clone (MIT License, Copyright (c) 2026 Chase
 Hannegan; notice kept in the file). Everything else in this repo is MIT, © 2026 HAND Protocol: see [LICENSE](LICENSE).

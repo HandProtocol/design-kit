@@ -1,6 +1,6 @@
 ---
 name: design-kit
-description: "A design toolbox built from the 'design god' repos (Chase AI, Nov 2026): getdesign.md brand DESIGN.md library (84 brands: Stripe, Linear, Notion, Airbnb…), a Mobbin-style capture library of real sites and flows (screens, pattern tags, measured tokens, DESIGN.md drafts, local gallery), a blind Awwwards-style jury score, site clone/remix, Oil Motion scroll-video, code-made animation, and a router to the right anti-slop builder (Impeccable, Taste Skill, Hallmark). Use when asked to: make it look like <brand>, write or extract a DESIGN.md, give an app/backend/admin a design system, scrape or capture a site's design or flows, build a design inspiration library, 'like Mobbin', score or roast a site, clone a site as a template, scroll-driven video, or 'use the goodies / design repos'."
+description: "A design toolbox built from the 'design god' repos (Chase AI, Nov 2026): getdesign.md brand DESIGN.md library (84 brands: Stripe, Linear, Notion, Airbnb…), a Mobbin-style capture library of real sites and flows (screens, pattern tags, measured tokens, DESIGN.md drafts, local gallery), a blind Awwwards-style jury score, site clone/remix, Oil Motion scroll-video, code-made animation, a pictures-first landing page workflow (Meng To: concepts as images, one hero object, one-line notes, generated media), and a router to the right anti-slop builder (Impeccable, Taste Skill, Hallmark). Use when asked to: make it look like <brand>, write or extract a DESIGN.md, give an app/backend/admin a design system, scrape or capture a site's design or flows, build a design inspiration library, 'like Mobbin', score or roast a site, clone a site as a template, scroll-driven video, design a page as images first / image to code, a 3D hero landing page, or 'use the goodies / design repos'."
 ---
 
 # design-kit
@@ -28,6 +28,7 @@ they don't fight over triggers. This file says which one fits the job, and how t
 | Improve a site that **exists** (pick an element, see versions A/B/C) | **Impeccable** (installed skill; `live` mode is the browser editor) | `/impeccable` |
 | A **new** site, photo-led, furthest from average | **Taste Skill** rules (place / product / service / software kinds) | [reference/builders.md](reference/builders.md) |
 | A new site from a **catalog of 50 themes**, or `redesign`/`audit` by name | **Hallmark** | [reference/builders.md](reference/builders.md) |
+| A **new** landing page where the look is everything: design it **as pictures first**, pick, then build to match (3D hero, one-line notes, generated media) | **Pictures first** (Meng To) + `MengTo/Skills` (`image-to-code`, effect skills) | [reference/image-first.md](reference/image-first.md) |
 | Award-level showpiece (portfolio, launch) | **/awwwards** build, then **/jury** must pass | [reference/builders.md](reference/builders.md) |
 | "Score / roast / is this good?" for any URL or build | **/jury** (blind critic, evidence-only) | [reference/jury.md](reference/jury.md) |
 | "I love this site, make it ours" | **/clone-site** → **/remix-site** | [reference/clone.md](reference/clone.md) |
@@ -95,5 +96,7 @@ Then a **fresh subagent** scores from the evidence alone (brief in [reference/ju
 | pbakaus/impeccable | `impeccable` | upstream 4.13 (an installed `/impeccable` may be older; see builders.md to upgrade) |
 
 Not vendored (large; clone on demand): React Bits (`DavidHDev/react-bits`), AnyMachine (`apekshik/anymachine`),
-Blender to Web (`cth9191/blender-to-web`), Blueprint (`Nyxera0x/blueprint`).
+Blender to Web (`cth9191/blender-to-web`), Blueprint (`Nyxera0x/blueprint`), Meng To's skills (`MengTo/Skills`, MIT,
+134 MB: sparse-clone only the folders you need, see image-first.md).
 Source video: "Seriously, Watch This Before You Design Anything With Claude Again", Chase AI, 2026-11-29.
+Source video (pictures-first workflow): "How I Design Landing Pages With AI Now: Pictures First, Then Code", DesignCode (Meng To), 2026-12-03.

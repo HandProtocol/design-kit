@@ -22,6 +22,14 @@ Gated workflow: intake → story beats → look frames → storyboard → build 
 output can feed Oil Motion (render in code, then scrub it on a page). For brand promos, HyperFrames
 works too, and any code-made music tool can provide a score.
 
+## Timing defaults (Meng To, Saltmere)
+- Headings come in word by word: fade, a short rise and a blur-in, about 0.5 s a word, the next word **40 to 90 ms** later.
+  The stagger is what the eye follows; when everything arrives at once it reads as a slideshow. No bounce.
+- **One big moment** per page (his is the 3D scan intro). Everything after it stays quiet: lines that draw on
+  scroll, dots between sections, a glint on a border. Every section gets one thing that moves, and it moves for a reason.
+- Reduced motion shows every state still. More in [image-first.md](image-first.md); his effect skills (particle
+  hover, flashlight borders, topography, water, paper, light rays) are listed there.
+
 ## Components
 - **React Bits** (`DavidHDev/react-bits`, 200+ animated components, MIT): via the shadcn registry,
   e.g. `npx shadcn@latest add https://reactbits.dev/r/<Component>-TS-TW` in a React + Tailwind project (check
@@ -33,3 +41,4 @@ works too, and any code-made music tool can provide a score.
 - **Blueprint** (`Nyxera0x/blueprint`): a floor plan or sketch → a walkable Blender house. Fits land and building projects (model in Blender first).
 - **Blender to Web** (`cth9191/blender-to-web`): a Blender asset → Three.js on the page, interactive. Pair with `threejs-3d` (installed).
 Clone on demand with `git clone --depth 1` into `~/.claude/design-kit/vendor/` (they're large); read the SKILL.md before running anything.
+- **Rendering Blender on a rented GPU:** Meng To rendered eight clips on RunPod in about 70 minutes for about $1. It's paid and needs an account, so ask first.
