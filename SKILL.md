@@ -1,6 +1,6 @@
 ---
 name: design-kit
-description: "A design toolbox built from the 'design god' repos (Chase AI, Nov 2026): getdesign.md brand DESIGN.md library (84 brands: Stripe, Linear, Notion, Airbnb…), a Mobbin-style capture library of real sites and flows (screens, pattern tags, measured tokens, DESIGN.md drafts, local gallery), a blind Awwwards-style jury score, site clone/remix, Oil Motion scroll-video, code-made animation, a pictures-first landing page workflow (Meng To: concepts as images, one hero object, one-line notes, generated media), and a router to the right anti-slop builder (Impeccable, Taste Skill, Hallmark). Use when asked to: make it look like <brand>, write or extract a DESIGN.md, give an app/backend/admin a design system, scrape or capture a site's design or flows, build a design inspiration library, 'like Mobbin', score or roast a site, clone a site as a template, scroll-driven video, design a page as images first / image to code, a 3D hero landing page, or 'use the goodies / design repos'."
+description: "A design toolbox built from the 'design god' repos (Chase AI, Nov 2026): getdesign.md brand DESIGN.md library (84 brands: Stripe, Linear, Notion, Airbnb…), a Mobbin-style capture library of real sites and flows (screens, pattern tags, measured tokens, DESIGN.md drafts, local gallery), a blind Awwwards-style jury score, site clone/remix, Oil Motion scroll-video, code-made animation, a pictures-first landing page workflow (Meng To: concepts as images, one hero object, one-line notes, generated media), layered photo scroll (Nano Banana 3), and a router to the right anti-slop builder (Impeccable, Taste Skill, Hallmark). Use when asked to: make it look like <brand>, write or extract a DESIGN.md, give an app/backend/admin a design system, scrape or capture a site's design or flows, build a design inspiration library, 'like Mobbin', score or roast a site, clone a site as a template, scroll-driven video, design a page as images first / image to code, a 3D hero landing page, split a photo into layers / layered or parallax scroll / Nano Banana, or 'use the goodies / design repos', test a site's speed or Lighthouse with Chrome DevTools, Google's design skills (Gemini Frontend Design, Stitch, design.md lint)."
 ---
 
 # design-kit
@@ -27,10 +27,15 @@ they don't fight over triggers. This file says which one fits the job, and how t
 | "Scrape sites like Mobbin", inspiration, competitor flows | **Scout** (capture + flows + gallery) | `scout.mjs`, [reference/scout.md](reference/scout.md) |
 | Improve a site that **exists** (pick an element, see versions A/B/C) | **Impeccable** (installed skill; `live` mode is the browser editor) | `/impeccable` |
 | A **new** site, photo-led, furthest from average | **Taste Skill** rules (place / product / service / software kinds) | [reference/builders.md](reference/builders.md) |
+| A **new** site with one look carried through, self-checked on laptop and phone | **Gemini Frontend Design** (vendored) | [reference/google.md](reference/google.md) |
 | A new site from a **catalog of 50 themes**, or `redesign`/`audit` by name | **Hallmark** | [reference/builders.md](reference/builders.md) |
 | A **new** landing page where the look is everything: design it **as pictures first**, pick, then build to match (3D hero, one-line notes, generated media) | **Pictures first** (Meng To) + `MengTo/Skills` (`image-to-code`, effect skills) | [reference/image-first.md](reference/image-first.md) |
+| A **layered scroll** hero: split one real photo (a person, a product, a place) into depth layers, title tucked behind the subject; or a whole invented layered world | **unstack.mjs** (split, check, preview) + Google's **nano-banana-parallax** (vendored) | [reference/layered-scroll.md](reference/layered-scroll.md) |
 | Award-level showpiece (portfolio, launch) | **/awwwards** build, then **/jury** must pass | [reference/builders.md](reference/builders.md) |
 | "Score / roast / is this good?" for any URL or build | **/jury** (blind critic, evidence-only) | [reference/jury.md](reference/jury.md) |
+| **Test a site**: speed on a slow phone (LCP, CLS), Lighthouse, console errors, network | **Chrome DevTools** CLI `chrome-devtools` / MCP `chrome-devtools` (Google) | [reference/google.md](reference/google.md) |
+| How to build a UI pattern the modern way (dialog, form, dark mode, view transition) | **modern-web-guidance** skill (Chrome team, installed) | [reference/google.md](reference/google.md) |
+| A DESIGN.md from a **codebase**, or lint one (contrast, missing colours) | **extract-design-md** (Stitch) + `npx @google/design.md lint` | [reference/google.md](reference/google.md) |
 | "I love this site, make it ours" | **/clone-site** → **/remix-site** | [reference/clone.md](reference/clone.md) |
 | Scroll-scrubbed video, cursor-following subject, product explode | **Oil Motion** | [reference/motion.md](reference/motion.md) |
 | An explainer/promo video made entirely in code | **Animate** (or HyperFrames, installed) | [reference/motion.md](reference/motion.md) |
@@ -82,7 +87,7 @@ Then a **fresh subagent** scores from the evidence alone (brief in [reference/ju
 6. **Reduced motion, focus states and a phone layout are the floor**, never polish for later.
 7. **The team's voice rules still apply to any copy** (brand framing, banned words per client). They live in the local profile (`local/rules.md`), not in this public kit.
 
-## Vendored repos (all MIT except Impeccable, Apache-2.0)
+## Vendored repos (MIT, except Impeccable and the Google repos: Apache-2.0)
 
 | Repo | Folder | What it gives |
 |---|---|---|
@@ -94,9 +99,16 @@ Then a **fresh subagent** scores from the evidence alone (brief in [reference/ju
 | oil-oil/oil-motion | `oil-motion` | video/frames → scroll/pointer-driven web animation |
 | cth9191/animate | `animate` | procedural canvas animation → MP4 |
 | pbakaus/impeccable | `impeccable` | upstream 4.13 (an installed `/impeccable` may be older; see builders.md to upgrade) |
+| ChromeDevTools/chrome-devtools-mcp | `chrome-devtools-mcp` | DevTools for agents: the CLI, MCP and their skills (Apache-2.0) |
+| GoogleChrome/modern-web-guidance | `modern-web-guidance` | Chrome team's current web guides as a skill (Apache-2.0) |
+| google-gemini/demolab | `gemini-demolab` | Gemini Frontend Design, Deep Research, Nano Banana parallax (Apache-2.0; `./install.sh --nano-banana` installs its pipeline) |
+| google-labs-code/stitch-skills | `stitch-skills` | extract-design-md, design-md, taste-design, Stitch loop (Apache-2.0) |
+| google-labs-code/design.md | `design-md-spec` | The DESIGN.md spec, examples, and the lint/diff CLI (Apache-2.0) |
 
 Not vendored (large; clone on demand): React Bits (`DavidHDev/react-bits`), AnyMachine (`apekshik/anymachine`),
 Blender to Web (`cth9191/blender-to-web`), Blueprint (`Nyxera0x/blueprint`), Meng To's skills (`MengTo/Skills`, MIT,
 134 MB: sparse-clone only the folders you need, see image-first.md).
 Source video: "Seriously, Watch This Before You Design Anything With Claude Again", Chase AI, 2026-11-29.
 Source video (pictures-first workflow): "How I Design Landing Pages With AI Now: Pictures First, Then Code", DesignCode (Meng To), 2026-12-03.
+Source video (Google tools): "Google's New Way Of Designing Using Claude Code Is Actually Insane", AI LABS, 2026-12-08.
+Source video (layered scroll): "Nano Banana 3 Just Changed Claude Web Design Forever", Nate Herk, 2026-12-09.

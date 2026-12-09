@@ -24,6 +24,7 @@ git clone https://github.com/HandProtocol/design-kit ~/design-kit
 cd ~/design-kit
 ./install.sh --link-skills          # clones the repos below, patches one file, links the skills
 ./install.sh --playwright           # optional: Playwright + Chromium in ~/.cache/design-kit for /jury
+./install.sh --nano-banana          # optional: the Nano Banana layer pipeline's packages, for unstack.mjs
 node scripts/profile.mjs hooks      # if you will commit to this repo: the leak guard runs on every commit and push
 ```
 
@@ -50,6 +51,7 @@ an update, and `git -C … checkout -- .` removes it.
 | A new site, photo-led, furthest from average | Taste Skill | [builders.md](reference/builders.md) |
 | A new site from a catalog of 50 themes | Hallmark | [builders.md](reference/builders.md) |
 | A new landing page designed as pictures first, then built to match | Pictures first (Meng To) + MengTo/Skills | [image-first.md](reference/image-first.md) |
+| A layered scroll hero from one real photo split into depth layers (Nano Banana 3) | `scripts/unstack.mjs` + Google's nano-banana-parallax | [layered-scroll.md](reference/layered-scroll.md) |
 | An award-level showpiece | /awwwards, then /jury must pass | [builders.md](reference/builders.md) |
 | "Score / roast this site" | /jury (blind critic, evidence only) | [jury.md](reference/jury.md) |
 | "I love this site, make it ours" | /clone-site → /remix-site | [clone.md](reference/clone.md) |

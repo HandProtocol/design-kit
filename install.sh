@@ -6,6 +6,8 @@
 #   ./install.sh --patch         only (re-)apply the no-sandbox patch, e.g. after `getdesign.mjs update`
 #   ./install.sh --link-skills   also link this kit and the vendored skills into ~/.claude/skills
 #   ./install.sh --playwright    also prepare ~/.cache/design-kit with Playwright + Chromium (for /jury)
+#   ./install.sh --nano-banana   also install the nano-banana-parallax pipeline's packages (sharp, @google/genai)
+#                                so scripts/unstack.mjs and the vendored layer_pipeline.mjs can run
 #
 # Vendored repos go to $DESIGN_KIT (default ~/.claude/design-kit/vendor), the path the scripts expect.
 # Nothing is cloned into this repo. Each repo keeps its own licence (see README.md).
@@ -25,16 +27,22 @@ REPOS=(
   "oil-motion|https://github.com/oil-oil/oil-motion|ac8e5a9"
   "animate|https://github.com/cth9191/animate|7e5eb56"
   "impeccable|https://github.com/pbakaus/impeccable|b539465"
+  "chrome-devtools-mcp|https://github.com/ChromeDevTools/chrome-devtools-mcp|df9c241"
+  "modern-web-guidance|https://github.com/GoogleChrome/modern-web-guidance|583b65a"
+  "gemini-demolab|https://github.com/google-gemini/demolab|482f4ef"
+  "stitch-skills|https://github.com/google-labs-code/stitch-skills|7a82e1b"
+  "design-md-spec|https://github.com/google-labs-code/design.md|a99ad14"
 )
 
-PINNED=0 PATCH_ONLY=0 LINK=0 PW=0
+PINNED=0 PATCH_ONLY=0 LINK=0 PW=0 NB=0
 for a in "$@"; do
   case "$a" in
     --pinned) PINNED=1 ;;
     --patch) PATCH_ONLY=1 ;;
     --link-skills) LINK=1 ;;
     --playwright) PW=1 ;;
-    -h|--help) sed -n '2,12p' "$0"; exit 0 ;;
+    --nano-banana) NB=1 ;;
+    -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
     *) echo "unknown option: $a" >&2; exit 1 ;;
   esac
 done
@@ -120,6 +128,15 @@ setup_playwright() {
   echo "ready   $dir (run the jury scripts from here)"
 }
 
+setup_nano_banana() {
+  local dir="$VENDOR/gemini-demolab/skills/nano-banana-parallax/scripts"
+  [ -f "$dir/package.json" ] || { echo "WARN    $dir not found; clone gemini-demolab first"; return; }
+  if [ -d "$dir/node_modules/sharp" ] && [ -d "$dir/node_modules/@google/genai" ]; then echo "ok      $dir/node_modules"; return; fi
+  # --ignore-scripts: sharp ships prebuilt binaries; Playwright's browser comes from --playwright, not here.
+  (cd "$dir" && npm install --silent --ignore-scripts --no-audit --no-fund)
+  echo "ready   $dir (unstack.mjs and layer_pipeline.mjs; the API key stays in your env, never here)"
+}
+
 command -v git >/dev/null || { echo "git is required" >&2; exit 1; }
 command -v node >/dev/null || { echo "node (18+) is required" >&2; exit 1; }
 
@@ -127,4 +144,5 @@ command -v node >/dev/null || { echo "node (18+) is required" >&2; exit 1; }
 patch_browser
 [ "$LINK" = 1 ] && link_skills
 [ "$PW" = 1 ] && setup_playwright
+[ "$NB" = 1 ] && setup_nano_banana
 echo "done. Try: node \"$KIT_DIR/scripts/getdesign.mjs\" list"
