@@ -56,6 +56,7 @@ an update, and `git -C … checkout -- .` removes it.
 | "Score / roast this site" | /jury (blind critic, evidence only) | [jury.md](reference/jury.md) |
 | "I love this site, make it ours" | /clone-site → /remix-site | [clone.md](reference/clone.md) |
 | Scroll-scrubbed video, explainer in code, micro-components, 3D | Oil Motion, Animate, React Bits, AnyMachine / Blueprint / Blender to Web | [motion.md](reference/motion.md) |
+| React components to borrow (agent UI, charts, dashboards, transitions, React Native) | affectUI, Evil Charts, BoardUI, Transitions.dev, Bencho, Arc UI, beUI, Kobra | [components.md](reference/components.md) |
 | A short film, ad, product promo or explainer made in code, no video credits | cinecode, every-frame-is-code, video-shotcraft, cinematic-video, video-motion-craft, escapement | [video.md](reference/video.md) |
 
 ## Your local profile

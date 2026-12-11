@@ -39,6 +39,8 @@ music videos, Blender films), see [video.md](video.md): eight repos with a route
   e.g. `npx shadcn@latest add https://reactbits.dev/r/<Component>-TS-TW` in a React + Tailwind project (check
   the exact URL on reactbits.dev first). Tune speed, intensity and colour to the DESIGN.md tokens so it reads native.
 - **cinematicux** (installed): 30 single-file GSAP + ScrollTrigger modules, no build step. The plain-HTML option.
+- Eight more shadcn-style libraries (affectUI, Evil Charts, Bencho, Transitions.dev, Kobra, BoardUI, Arc UI, beUI),
+  with licences and which to pick: [components.md](components.md).
 
 ## 3D
 - **AnyMachine** (`apekshik/anymachine`): prompt or reference image → a working Blender machine (hinges, legs, hydraulics), via Blender MCP or headless Python.
