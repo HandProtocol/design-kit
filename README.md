@@ -56,6 +56,7 @@ an update, and `git -C … checkout -- .` removes it.
 | "Score / roast this site" | /jury (blind critic, evidence only) | [jury.md](reference/jury.md) |
 | "I love this site, make it ours" | /clone-site → /remix-site | [clone.md](reference/clone.md) |
 | Scroll-scrubbed video, explainer in code, micro-components, 3D | Oil Motion, Animate, React Bits, AnyMachine / Blueprint / Blender to Web | [motion.md](reference/motion.md) |
+| A short film, ad, product promo or explainer made in code, no video credits | cinecode, every-frame-is-code, video-shotcraft, cinematic-video, video-motion-craft, escapement | [video.md](reference/video.md) |
 
 ## Your local profile
 
@@ -112,14 +113,23 @@ keeps its own licence.
 | [oil-oil/oil-motion](https://github.com/oil-oil/oil-motion) | `oil-motion` | MIT | video or frames → scroll/pointer-driven web animation |
 | [cth9191/animate](https://github.com/cth9191/animate) | `animate` | MIT | procedural canvas animation → MP4 |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `impeccable` | Apache-2.0 | audit, polish, live variants; reads DESIGN.md |
+| [sarpstar/cinecode](https://github.com/sarpstar/cinecode) | `cinecode` | MIT | idea → short film, ad or music video in code |
+| [kiselas/every-frame-is-code](https://github.com/kiselas/every-frame-is-code) | `every-frame-is-code` | MIT | motion graphics, three.js, pixel films rendered frame by frame |
+| [sub-level/marketing-videos](https://github.com/sub-level/marketing-videos) | `marketing-videos` | MIT | Remotion launch films + AI footage pipeline |
+| [mylxsw/cinematic-video-skill](https://github.com/mylxsw/cinematic-video-skill) | `cinematic-video-skill` | MIT | fact-checked cinematic film with a code-made score |
+| [vibegameengine/video-motion-craft](https://github.com/vibegameengine/video-motion-craft) | `video-motion-craft` | MIT | motion case law, beat sync, FFmpeg editing |
+| [Leonxlnx/escapement](https://github.com/Leonxlnx/escapement) | `escapement` | MIT | a Blender-from-Python short film, as a reference workflow |
 
 Mentioned, not cloned (large; clone on demand): [React Bits](https://github.com/DavidHDev/react-bits),
 [AnyMachine](https://github.com/apekshik/anymachine), [Blender to Web](https://github.com/cth9191/blender-to-web),
-[Blueprint](https://github.com/Nyxera0x/blueprint), [MengTo/Skills](https://github.com/MengTo/Skills) (MIT; sparse-clone
+[Blueprint](https://github.com/Nyxera0x/blueprint), [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) (Apache-2.0, 208 MB),
+[motion-lab](https://github.com/berlinify/motion-lab) (no licence: read, don't copy), [MengTo/Skills](https://github.com/MengTo/Skills) (MIT; sparse-clone
 the folders you need, see [image-first.md](reference/image-first.md)).
 
 The pictures-first workflow in [image-first.md](reference/image-first.md) comes from the video **"How I Design
 Landing Pages With AI Now: Pictures First, Then Code"** by Meng To (DesignCode, 2026-12-03).
+
+The films-in-code repos in [video.md](reference/video.md) come from a post by @dyfwsammy on X (2026-12).
 
 `scripts/lib/tokens-probe.js` is copied from cth9191/site-clone (MIT License, Copyright (c) 2026 Chase
 Hannegan; notice kept in the file). Everything else in this repo is MIT, © 2026 HAND Protocol: see [LICENSE](LICENSE).

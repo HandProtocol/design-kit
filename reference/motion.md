@@ -22,6 +22,10 @@ Gated workflow: intake → story beats → look frames → storyboard → build 
 output can feed Oil Motion (render in code, then scrub it on a page). For brand promos, HyperFrames
 works too, and any code-made music tool can provide a score.
 
+## Films, ads and promos made in code
+For anything longer or more cinematic than a loop (short films, launch films, product promos, explainers,
+music videos, Blender films), see [video.md](video.md): eight repos with a router.
+
 ## Timing defaults (Meng To, Saltmere)
 - Headings come in word by word: fade, a short rise and a blur-in, about 0.5 s a word, the next word **40 to 90 ms** later.
   The stagger is what the eye follows; when everything arrives at once it reads as a slideshow. No bounce.

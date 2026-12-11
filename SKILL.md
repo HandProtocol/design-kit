@@ -1,6 +1,6 @@
 ---
 name: design-kit
-description: "A design toolbox built from the 'design god' repos (Chase AI, Nov 2026): getdesign.md brand DESIGN.md library (84 brands: Stripe, Linear, Notion, Airbnb…), a Mobbin-style capture library of real sites and flows (screens, pattern tags, measured tokens, DESIGN.md drafts, local gallery), a blind Awwwards-style jury score, site clone/remix, Oil Motion scroll-video, code-made animation, a pictures-first landing page workflow (Meng To: concepts as images, one hero object, one-line notes, generated media), layered photo scroll (Nano Banana 3), and a router to the right anti-slop builder (Impeccable, Taste Skill, Hallmark). Use when asked to: make it look like <brand>, write or extract a DESIGN.md, give an app/backend/admin a design system, scrape or capture a site's design or flows, build a design inspiration library, 'like Mobbin', score or roast a site, clone a site as a template, scroll-driven video, design a page as images first / image to code, a 3D hero landing page, split a photo into layers / layered or parallax scroll / Nano Banana, or 'use the goodies / design repos', test a site's speed or Lighthouse with Chrome DevTools, Google's design skills (Gemini Frontend Design, Stitch, design.md lint)."
+description: "A design toolbox built from the 'design god' repos (Chase AI, Nov 2026): getdesign.md brand DESIGN.md library (84 brands: Stripe, Linear, Notion, Airbnb…), a Mobbin-style capture library of real sites and flows (screens, pattern tags, measured tokens, DESIGN.md drafts, local gallery), a blind Awwwards-style jury score, site clone/remix, Oil Motion scroll-video, code-made animation, films and videos made in code (cinecode, every-frame-is-code, video-shotcraft, Remotion skills, Blender films), a pictures-first landing page workflow (Meng To: concepts as images, one hero object, one-line notes, generated media), layered photo scroll (Nano Banana 3), and a router to the right anti-slop builder (Impeccable, Taste Skill, Hallmark). Use when asked to: make it look like <brand>, write or extract a DESIGN.md, give an app/backend/admin a design system, scrape or capture a site's design or flows, build a design inspiration library, 'like Mobbin', score or roast a site, clone a site as a template, scroll-driven video, design a page as images first / image to code, a 3D hero landing page, split a photo into layers / layered or parallax scroll / Nano Banana, or 'use the goodies / design repos', test a site's speed or Lighthouse with Chrome DevTools, Google's design skills (Gemini Frontend Design, Stitch, design.md lint), make a short film / ad film / product promo / explainer / music video in code without video credits, Remotion, three.js or Blender film, 'video looks cheap'."
 ---
 
 # design-kit
@@ -39,6 +39,8 @@ they don't fight over triggers. This file says which one fits the job, and how t
 | "I love this site, make it ours" | **/clone-site** → **/remix-site** | [reference/clone.md](reference/clone.md) |
 | Scroll-scrubbed video, cursor-following subject, product explode | **Oil Motion** | [reference/motion.md](reference/motion.md) |
 | An explainer/promo video made entirely in code | **Animate** (or HyperFrames, installed) | [reference/motion.md](reference/motion.md) |
+| A **short film, ad, product promo, explainer or music video** made in code (no video credits): Canvas/three.js, Remotion, or Blender | **cinecode**, **every-frame-is-code**, **video-shotcraft**, **cinematic-video**, **video-motion-craft**, **escapement** (router inside) | [reference/video.md](reference/video.md) |
+| "The video looks cheap / AI-made", cutting to music, editing real footage | **video-motion-craft** (case law + FFmpeg) | [reference/video.md](reference/video.md) |
 | Premium micro-components (buttons, nav, text effects, backgrounds) | **React Bits** (shadcn registry) or **cinematicux** (installed, GSAP, no build) | [reference/motion.md](reference/motion.md) |
 | 3D: a working machine, a house from a sketch, a Blender model on the web | **AnyMachine / Blueprint / Blender-to-Web** + `threejs-3d` | [reference/motion.md](reference/motion.md) |
 
@@ -104,11 +106,19 @@ Then a **fresh subagent** scores from the evidence alone (brief in [reference/ju
 | google-gemini/demolab | `gemini-demolab` | Gemini Frontend Design, Deep Research, Nano Banana parallax (Apache-2.0; `./install.sh --nano-banana` installs its pipeline) |
 | google-labs-code/stitch-skills | `stitch-skills` | extract-design-md, design-md, taste-design, Stitch loop (Apache-2.0) |
 | google-labs-code/design.md | `design-md-spec` | The DESIGN.md spec, examples, and the lint/diff CLI (Apache-2.0) |
+| sarpstar/cinecode | `cinecode` | idea → short film/ad/music video in code, guided, −14 LUFS MP4 (registers hooks: read first) |
+| kiselas/every-frame-is-code | `every-frame-is-code` | `motion-kit`: frame = f(t) rules, three.js, pixel/chiptune, reference-video analysis → MP4 |
+| sub-level/marketing-videos | `marketing-videos` | Remotion launch films: motion from a reference, 3D device, AI B-roll (paid) |
+| mylxsw/cinematic-video-skill | `cinematic-video-skill` | fact-checked cinematic film + numpy score + layout QA (Remotion) |
+| vibegameengine/video-motion-craft | `video-motion-craft` | motion case law, 157 shot techniques, beat sync, FFmpeg editing |
+| Leonxlnx/escapement | `escapement` | a 36 s Blender-from-Python film: reference workflow (one agent per act, GPU lock) |
 
 Not vendored (large; clone on demand): React Bits (`DavidHDev/react-bits`), AnyMachine (`apekshik/anymachine`),
-Blender to Web (`cth9191/blender-to-web`), Blueprint (`Nyxera0x/blueprint`), Meng To's skills (`MengTo/Skills`, MIT,
+Blender to Web (`cth9191/blender-to-web`), Blueprint (`Nyxera0x/blueprint`), video-shotcraft (`Vincentwei1021/video-shotcraft`, 208 MB, Apache-2.0),
+motion-lab (`berlinify/motion-lab`, no licence: read only), Meng To's skills (`MengTo/Skills`, MIT,
 134 MB: sparse-clone only the folders you need, see image-first.md).
 Source video: "Seriously, Watch This Before You Design Anything With Claude Again", Chase AI, 2026-11-29.
 Source video (pictures-first workflow): "How I Design Landing Pages With AI Now: Pictures First, Then Code", DesignCode (Meng To), 2026-12-03.
 Source video (Google tools): "Google's New Way Of Designing Using Claude Code Is Actually Insane", AI LABS, 2026-12-08.
 Source video (layered scroll): "Nano Banana 3 Just Changed Claude Web Design Forever", Nate Herk, 2026-12-09.
+Source post (films in code): @dyfwsammy on X, "8 GitHub repos" for cinematic video with Claude/Codex, 2026-12.

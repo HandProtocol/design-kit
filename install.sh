@@ -32,6 +32,13 @@ REPOS=(
   "gemini-demolab|https://github.com/google-gemini/demolab|482f4ef"
   "stitch-skills|https://github.com/google-labs-code/stitch-skills|7a82e1b"
   "design-md-spec|https://github.com/google-labs-code/design.md|a99ad14"
+  # films in code (tested 2026-12-11)
+  "cinecode|https://github.com/sarpstar/cinecode|610a850"
+  "every-frame-is-code|https://github.com/kiselas/every-frame-is-code|603357f"
+  "marketing-videos|https://github.com/sub-level/marketing-videos|696073f"
+  "cinematic-video-skill|https://github.com/mylxsw/cinematic-video-skill|0fbcccc"
+  "video-motion-craft|https://github.com/vibegameengine/video-motion-craft|c17ab30"
+  "escapement|https://github.com/Leonxlnx/escapement|02cf7a4"
 )
 
 PINNED=0 PATCH_ONLY=0 LINK=0 PW=0 NB=0
