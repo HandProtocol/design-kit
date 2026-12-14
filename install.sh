@@ -39,6 +39,8 @@ REPOS=(
   "cinematic-video-skill|https://github.com/mylxsw/cinematic-video-skill|0fbcccc"
   "video-motion-craft|https://github.com/vibegameengine/video-motion-craft|c17ab30"
   "escapement|https://github.com/Leonxlnx/escapement|02cf7a4"
+  # AI search visibility (tested 2026-12-13)
+  "openaeo|https://github.com/wespreadjam/openaeo|c2ceed6"
 )
 
 PINNED=0 PATCH_ONLY=0 LINK=0 PW=0 NB=0

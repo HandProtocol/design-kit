@@ -58,6 +58,7 @@ an update, and `git -C … checkout -- .` removes it.
 | Scroll-scrubbed video, explainer in code, micro-components, 3D | Oil Motion, Animate, React Bits, AnyMachine / Blueprint / Blender to Web | [motion.md](reference/motion.md) |
 | React components to borrow (agent UI, charts, dashboards, transitions, React Native) | affectUI, Evil Charts, BoardUI, Transitions.dev, Bencho, Arc UI, beUI, Kobra | [components.md](reference/components.md) |
 | A short film, ad, product promo or explainer made in code, no video credits | cinecode, every-frame-is-code, video-shotcraft, cinematic-video, video-motion-craft, escapement | [video.md](reference/video.md) |
+| How a brand shows up in ChatGPT and AI search, and what to fix | OpenAEO | [aeo.md](reference/aeo.md) |
 
 ## Your local profile
 
@@ -120,6 +121,7 @@ keeps its own licence.
 | [mylxsw/cinematic-video-skill](https://github.com/mylxsw/cinematic-video-skill) | `cinematic-video-skill` | MIT | fact-checked cinematic film with a code-made score |
 | [vibegameengine/video-motion-craft](https://github.com/vibegameengine/video-motion-craft) | `video-motion-craft` | MIT | motion case law, beat sync, FFmpeg editing |
 | [Leonxlnx/escapement](https://github.com/Leonxlnx/escapement) | `escapement` | MIT | a Blender-from-Python short film, as a reference workflow |
+| [wespreadjam/openaeo](https://github.com/wespreadjam/openaeo) | `openaeo` | MIT | an AI search (AEO) audit with scoring and site-check scripts |
 
 Mentioned, not cloned (large; clone on demand): [React Bits](https://github.com/DavidHDev/react-bits),
 [AnyMachine](https://github.com/apekshik/anymachine), [Blender to Web](https://github.com/cth9191/blender-to-web),
