@@ -2,7 +2,8 @@
 // profile.mjs: the design kit's local profile and leak guard. Node standard library only.
 //
 // The public kit is generic. A team's apps, clients, voice rules and worked examples live in `local/`
-// (git-ignored) next to SKILL.md. This script moves that profile between machines and keeps it out of git.
+// (git-ignored) next to SKILL.md in a git clone, or in ~/.claude/design-kit/local when the kit is installed as a
+// plugin, so a plugin update can't wipe it. This script moves that profile between machines and keeps it out of git.
 //
 //   node scripts/profile.mjs status                what the profile holds, whether it is ignored, hooks state
 //   node scripts/profile.mjs export [file]         local/ → one JSON file (.gz suffix = gzipped). Private!
@@ -21,8 +22,11 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const LOCAL = path.join(ROOT, 'local');
-const BACKUPS = path.join(ROOT, 'local-backups');
+const HOME_BASE = path.join(os.homedir(), '.claude/design-kit');
+const inKit = fs.existsSync(path.join(ROOT, 'local')) || (!fs.existsSync(path.join(HOME_BASE, 'local')) && fs.existsSync(path.join(ROOT, '.git')));
+const BASE = inKit ? ROOT : HOME_BASE;
+const LOCAL = path.join(BASE, 'local');
+const BACKUPS = path.join(BASE, 'local-backups');
 const DENYLIST = path.join(LOCAL, 'denylist.txt');
 const FORMAT = 'design-kit-profile';
 const HOOK_MARK = 'design-kit profile check';
@@ -159,7 +163,7 @@ function importProfile() {
     const dest = path.join(BACKUPS, stamp());
     fs.mkdirSync(BACKUPS, { recursive: true });
     fs.cpSync(LOCAL, dest, { recursive: true });
-    console.log(`Backed up local/ → ${path.relative(ROOT, dest)}/`);
+    console.log(`Backed up local/ → ${path.relative(BASE, dest)}/`);
   }
   for (const e of plan) {
     if (e.state === 'same') continue;

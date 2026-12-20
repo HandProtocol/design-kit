@@ -27,13 +27,12 @@
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
-import os from 'node:os';
 import process from 'node:process';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+import { KIT_DIR, VENDOR } from './lib/catalog.mjs';
 
-const VENDOR = process.env.DESIGN_KIT || path.join(os.homedir(), '.claude/design-kit/vendor');
 export const PIPELINE_DIR = path.join(VENDOR, 'gemini-demolab/skills/nano-banana-parallax/scripts');
 export const RATIOS = ['1:1', '2:3', '3:2', '3:4', '4:3', '4:5', '5:4', '9:16', '16:9', '21:9'];
 
@@ -47,7 +46,7 @@ export function loadSharp() {
   try {
     sharpMod = createRequire(path.join(PIPELINE_DIR, 'package.json'))('sharp');
   } catch {
-    throw new Error(`sharp not found under ${PIPELINE_DIR}. Run: ~/.claude/skills/design-kit/install.sh --nano-banana`);
+    throw new Error(`sharp not found under ${PIPELINE_DIR}. Run: ${path.join(KIT_DIR, 'install.sh')} --nano-banana`);
   }
   return sharpMod;
 }

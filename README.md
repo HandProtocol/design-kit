@@ -17,28 +17,52 @@ the best open "anti-slop" design repos of late 2026 and adds the tools they were
 
 ## Install
 
-Needs git, Node 18+ (22+ for Taste Skill) and, for the browser tools, Playwright's Chromium.
+Needs [Claude Code](https://claude.com/claude-code), git and [Node](https://nodejs.org) 18 or newer. Built and tested
+on Linux. A Mac should work but is untested; on Windows use WSL.
+
+**The short way.** In Claude Code (2.1.275 or newer), type:
+
+```
+/plugin install design-kit --marketplace HandProtocol/design-kit
+```
+
+Then ask: "What can the design kit do? Set up the basics for me." To get new versions by themselves, open `/plugin`,
+then Marketplaces, and turn on auto-update for this one. It is off until you do.
+
+**Or from a clone,** if you want to change the kit. Use one way or the other, or it loads twice.
 
 ```bash
 git clone https://github.com/HandProtocol/design-kit ~/design-kit
 cd ~/design-kit
-./install.sh --link-skills          # clones the repos below, patches one file, links the skills
-./install.sh --playwright           # optional: Playwright + Chromium in ~/.cache/design-kit for /jury
-./install.sh --nano-banana          # optional: the Nano Banana layer pipeline's packages, for unstack.mjs
-node scripts/profile.mjs hooks      # if you will commit to this repo: the leak guard runs on every commit and push
+./install.sh --link-skills --playwright    # the core tools (about 5 MB) and a browser (about 350 MB)
+node scripts/doctor.mjs                    # what is ready, what needs setup, what costs money
 ```
 
-`install.sh` clones each upstream repo (shallow; `--pinned` checks out the commits this kit was tested with)
-into `~/.claude/design-kit/vendor/<folder>` (override with `DESIGN_KIT`), the path the scripts expect.
-`--link-skills` symlinks this kit as `~/.claude/skills/design-kit`, and site-clone's and the jury's skills
-next to it, skipping any name that already exists.
+Then open Claude Code in any folder and ask in plain words: "score my site", "make it feel like Linear", "show me how
+other cafes do their menu page".
+
+**Pick your level.** `node scripts/doctor.mjs --level new` shows only the tools that suit someone new to AI. `maker` adds
+the ones for people with some experience, and `pro` shows everything.
+
+**Add more when you need it.** The kit says the size before it downloads anything.
+
+```bash
+./install.sh --only taste       # one tool; doctor.mjs shows the names in its setup lines
+./install.sh --all --dry-run    # everything: see the size first
+./install.sh --update           # after updating the kit: move your tools to its tested versions
+./install.sh --help
+```
+
+Tools go into `~/.claude/design-kit/vendor` (change it with `DESIGN_KIT`), at the exact versions in
+[catalog.json](catalog.json). `--latest` takes the newest instead. These are other people's scripts and instructions
+that Claude will follow, so prefer the tested ones.
 
 **The no-sandbox patch.** awwwards-jury's `browser.mjs` starts Chromium with its process sandbox, which can't
 start on many Linux setups, in containers or inside Claude Code's own command sandbox. `install.sh` adds
 `--no-sandbox` and `chromiumSandbox: false` to its launch calls, so the browser runs without that sandbox.
 Only point these tools at sites you'd load in an unsandboxed browser. The edit stays in the vendored copy:
-`git -C ~/.claude/design-kit/vendor/awwwards-jury diff` shows it, `./install.sh --patch` re-applies it after
-an update, and `git -C … checkout -- .` removes it.
+`git -C ~/.claude/design-kit/vendor/awwwards-jury diff` shows it, `./install.sh --patch` re-applies it, and
+`git -C … checkout -- .` removes it.
 
 ## Pick the tool
 
@@ -60,44 +84,22 @@ an update, and `git -C … checkout -- .` removes it.
 | A short film, ad, product promo or explainer made in code, no video credits | cinecode, every-frame-is-code, video-shotcraft, cinematic-video, video-motion-craft, escapement | [video.md](reference/video.md) |
 | How a brand shows up in ChatGPT and AI search, and what to fix | OpenAEO | [aeo.md](reference/aeo.md) |
 
-## Your local profile
+## Your private profile
 
-The public kit is generic. Your team's specifics (your apps and where they live, which reference fits which
-client, voice rules, banned words, worked examples) go in `local/`, which is git-ignored. When `local/`
-exists, `SKILL.md` tells Claude to read `local/README.md` first.
+Your apps, clients, voice rules and banned words go in `local/`, which git ignores. Claude reads it first. A leak guard
+checks that none of it, and no keys or email addresses, reach a commit. See [profile.md](reference/profile.md).
 
 ```bash
-node scripts/profile.mjs status                 # what the profile holds, git-ignore and hook state
-node scripts/profile.mjs export                 # → ~/design-kit-profile-YYYYMMDD.json (mode 600)
-node scripts/profile.mjs export team.json.gz    # gzipped, wherever you like (refuses un-ignored paths in the repo)
-node scripts/profile.mjs import team.json.gz    # → local/; stops if a file would change
-node scripts/profile.mjs import team.json.gz --force   # overwrite, after backing local/ up to local-backups/<time>/
-node scripts/profile.mjs check                  # the leak guard (exit 1 on any hit)
-node scripts/profile.mjs hooks                  # pre-commit runs `check --staged`, pre-push runs `check`
+node scripts/profile.mjs status
+node scripts/profile.mjs hooks     # if you will commit to this repo: run the leak guard on every commit and push
 ```
-
-An export contains client details: send it to a teammate privately and delete it after they import it.
-
-`check` scans every file git would publish (tracked and untracked-but-not-ignored), every blob in the
-history, the commit authors and messages, and your git identity, for the terms in `local/denylist.txt`
-(plain words match case-insensitively as whole words; `re:` lines are regexes) and built-in patterns: home
-directory paths, personal folders, email addresses (except `example.com` and GitHub noreply), API keys and
-tokens (Anthropic/OpenAI, GitHub, AWS, Slack, Google, JWTs, private keys, `secret = "…"` assignments),
-internal hostnames and private IP addresses. It also fails if `local/` is not ignored or is tracked.
-
-Start a profile by hand: create `local/README.md` (an index of what's there), plus whichever of
-`apps.md`, `surfaces.md`, `rules.md`, `examples.md` and `denylist.txt` you need.
 
 ## Tests
 
 ```bash
-node --test tests/profile.test.mjs
+node --test                 # offline, a few seconds
+bash tests/first-run.sh     # a real first run in an empty home folder; downloads about 350 MB
 ```
-
-The self-test builds a throwaway git repo, plants a denylist term, a home path, an email and a fake key, and
-checks that `check` fails on each and passes once they're gone; it also round-trips export and import, checks
-that import refuses to overwrite without `--force` and backs up with it, rejects path traversal, and confirms
-the pre-commit hook blocks a leaking commit.
 
 ## Credits and licences
 
@@ -110,6 +112,11 @@ keeps its own licence.
 | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (getdesign.md) | `awesome-design-md` | MIT | 84 brand DESIGN.md files, Stitch format |
 | [cth9191/site-clone](https://github.com/cth9191/site-clone) | `site-clone` | MIT | clone-site, dom-clone, shader-extract, remix-site; the probes Scout uses |
 | [juliobsz/skills](https://github.com/juliobsz/skills) | `awwwards-jury` | MIT | /awwwards builder and /jury critic (patched: no sandbox) |
+| [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | `chrome-devtools-mcp` | Apache-2.0 at our version, BSD-3-Clause in newer releases | speed, accessibility and error tests in real Chrome |
+| [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | `modern-web-guidance` | Apache-2.0 | the Chrome team's current web guides |
+| [google-gemini/demolab](https://github.com/google-gemini/demolab) | `gemini-demolab` | Apache-2.0 | Gemini Frontend Design, the Nano Banana parallax pipeline |
+| [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | `stitch-skills` | Apache-2.0 | DESIGN.md from a codebase |
+| [google-labs-code/design.md](https://github.com/google-labs-code/design.md) | `design-md-spec` | Apache-2.0 | the DESIGN.md spec and its lint |
 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | `taste-skill` | MIT | Taste Skill rules, dealers, gate, photo library |
 | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | `hallmark` | MIT | 50 themes, the Floor, sloplint, redesign/audit |
 | [oil-oil/oil-motion](https://github.com/oil-oil/oil-motion) | `oil-motion` | MIT | video or frames → scroll/pointer-driven web animation |
@@ -123,7 +130,7 @@ keeps its own licence.
 | [Leonxlnx/escapement](https://github.com/Leonxlnx/escapement) | `escapement` | MIT | a Blender-from-Python short film, as a reference workflow |
 | [wespreadjam/openaeo](https://github.com/wespreadjam/openaeo) | `openaeo` | MIT | an AI search (AEO) audit with scoring and site-check scripts |
 
-Mentioned, not cloned (large; clone on demand): [React Bits](https://github.com/DavidHDev/react-bits),
+Mentioned, not cloned (large; clone on demand): [React Bits](https://github.com/DavidHDev/react-bits) (MIT + Commons Clause: don't resell or bundle the components),
 [AnyMachine](https://github.com/apekshik/anymachine), [Blender to Web](https://github.com/cth9191/blender-to-web),
 [Blueprint](https://github.com/Nyxera0x/blueprint), [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) (Apache-2.0, 208 MB),
 [motion-lab](https://github.com/berlinify/motion-lab) (no licence: read, don't copy), [MengTo/Skills](https://github.com/MengTo/Skills) (MIT; sparse-clone

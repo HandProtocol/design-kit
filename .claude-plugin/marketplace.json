@@ -1,0 +1,8 @@
+{
+  "name": "handprotocol",
+  "description": "Design tools for Claude Code from HAND Protocol",
+  "owner": { "name": "HAND Protocol" },
+  "plugins": [
+    { "name": "design-kit", "source": "./", "description": "A design toolbox for Claude Code, for beginners and professionals" }
+  ]
+}

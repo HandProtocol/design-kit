@@ -1,4 +1,4 @@
-// Self-test for scripts/profile.mjs: run with `node --test tests/`.
+// Self-test for scripts/profile.mjs: run with `node --test`.
 // Builds throwaway git repos in the OS temp dir; planted strings are assembled at runtime so this file
 // itself passes the leak guard.
 import { test } from 'node:test';
@@ -161,6 +161,20 @@ test('import rejects path traversal and foreign files', () => {
   assert.ok(!fs.existsSync(path.join(dir, 'pwned.txt')));
   fs.writeFileSync(evil, '{"hello": 1}');
   assert.notEqual(prof(dir, 'import', evil).status, 0);
+});
+
+test('installed as a plugin (no git, no local/): the profile lives in the home folder, where updates can not reach it', () => {
+  const src = makeRepo();
+  const out = path.join(TMP, 'move.json');
+  assert.equal(prof(src, 'export', out).status, 0);
+  const plugin = path.join(TMP, 'plugin-cache/1.0.0');
+  fs.mkdirSync(path.join(plugin, 'scripts'), { recursive: true });
+  fs.copyFileSync(path.join(KIT, 'scripts/profile.mjs'), path.join(plugin, 'scripts/profile.mjs'));
+  assert.equal(prof(plugin, 'import', out).status, 0);
+  assert.ok(fs.existsSync(path.join(HOME, '.claude/design-kit/local/denylist.txt')));
+  assert.ok(!fs.existsSync(path.join(plugin, 'local')));
+  assert.ok(fs.existsSync(path.join(src, 'local/README.md')), 'the old copy stays');
+  assert.match(prof(src, 'status').stdout, new RegExp(path.join(src, 'local')), 'a clone with its own local/ keeps using it');
 });
 
 test.after(() => fs.rmSync(TMP, { recursive: true, force: true }));

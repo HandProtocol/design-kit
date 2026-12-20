@@ -2,7 +2,8 @@
 
 Eight repos that turn a coding agent into a film studio: no video-generation credits, every frame drawn by
 code (Canvas, WebGL, three.js, Remotion, Blender Python) and rendered to MP4 locally.
-From @dyfwsammy's list on X (2026-12). All cloned under `~/.claude/design-kit/vendor/`. Read a repo's
+From @dyfwsammy's list on X (2026-12). They are experimental add-ons: `node $K/doctor.mjs` shows
+what each needs, `$KIT/install.sh --only cinecode` fetches one into `~/.claude/design-kit/vendor/`. Read a repo's
 SKILL.md before running anything.
 
 They don't all work the same way. Most draw everything in code. **marketing-videos** uses code to cut and
@@ -21,9 +22,8 @@ assemble AI-generated footage, and that footage costs money (ask first).
 | Remotion, Motion Canvas and Satori side by side, plus footage skills (analyze, transcribe, highlights) | **motion-lab** (no licence: read, don't copy) | Remotion / Motion Canvas | `motion-lab` (on demand) |
 | A **3D cinematic film in Blender** driven from Python: models, materials, light, camera, edit, grade, mix | **escapement** (one film, a reference not a tool) | Blender headless + numpy/ffmpeg | `escapement` |
 
-Already installed and still the first stop for short brand pieces: **HyperFrames** (`/hyperframes-*`,
-`/general-video`, `/motion-graphics`, `/product-launch-video`, `/website-to-video`) and **Animate**
-([motion.md](motion.md)).
+For short brand pieces start smaller: **Animate** ([motion.md](motion.md)), or **HyperFrames** if its
+`/hyperframes` skills are already installed (not part of the kit).
 
 ## Notes per repo
 

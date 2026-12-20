@@ -20,7 +20,7 @@ One `<canvas>`, deterministic frame by frame, rendered to MP4 with headless Chro
 paper, crosshatch, riso, sketchbook, math (manim-like), pixel, isometric, or one matched to references.
 Gated workflow: intake → story beats → look frames → storyboard → build → measured delivery checks. Its
 output can feed Oil Motion (render in code, then scrub it on a page). For brand promos, HyperFrames
-works too, and any code-made music tool can provide a score.
+(not part of the kit) works too, and any code-made music tool can provide a score.
 
 ## Films, ads and promos made in code
 For anything longer or more cinematic than a loop (short films, launch films, product promos, explainers,
@@ -35,16 +35,16 @@ music videos, Blender films), see [video.md](video.md): eight repos with a route
   hover, flashlight borders, topography, water, paper, light rays) are listed there.
 
 ## Components
-- **React Bits** (`DavidHDev/react-bits`, 200+ animated components, MIT): via the shadcn registry,
+- **React Bits** (`DavidHDev/react-bits`, 200+ animated components, MIT + Commons Clause: fine inside a client's site, never resell or bundle the components): via the shadcn registry,
   e.g. `npx shadcn@latest add https://reactbits.dev/r/<Component>-TS-TW` in a React + Tailwind project (check
   the exact URL on reactbits.dev first). Tune speed, intensity and colour to the DESIGN.md tokens so it reads native.
-- **cinematicux** (installed): 30 single-file GSAP + ScrollTrigger modules, no build step. The plain-HTML option.
+- **cinematicux** (`robonuggets/cinematic-site-components`, MIT, not part of the kit): 30 single-file GSAP + ScrollTrigger modules, no build step. The plain-HTML option.
 - Eight more shadcn-style libraries (affectUI, Evil Charts, Bencho, Transitions.dev, Kobra, BoardUI, Arc UI, beUI),
   with licences and which to pick: [components.md](components.md).
 
 ## 3D
 - **AnyMachine** (`apekshik/anymachine`): prompt or reference image → a working Blender machine (hinges, legs, hydraulics), via Blender MCP or headless Python.
 - **Blueprint** (`Nyxera0x/blueprint`): a floor plan or sketch → a walkable Blender house. Fits land and building projects (model in Blender first).
-- **Blender to Web** (`cth9191/blender-to-web`): a Blender asset → Three.js on the page, interactive. Pair with `threejs-3d` (installed).
+- **Blender to Web** (`cth9191/blender-to-web`): a Blender asset → Three.js on the page, interactive. Pair with a three.js skill if you have one.
 Clone on demand with `git clone --depth 1` into `~/.claude/design-kit/vendor/` (they're large); read the SKILL.md before running anything.
 - **Rendering Blender on a rented GPU:** Meng To rendered eight clips on RunPod in about 70 minutes for about $1. It's paid and needs an account, so ask first.

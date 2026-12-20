@@ -10,11 +10,10 @@ The video's advice, which holds up after reading them:
 | **New** site, you'd rather pick from a catalog | **Hallmark** | 50 themes (almanac, atelier, dusk, hedgerow, newsprint…) dealt three at a time; `redesign <path>` and `audit <path>` by name; the Floor + `sloplint`. |
 | A showpiece that must impress | **/awwwards** then **/jury** | Concept → art direction → motion → QA, scored by a blind critic; below 8/10 it goes back. |
 
-## Impeccable (installed: `/impeccable`)
-Installed version is older than the vendored upstream 4.13 (adds native iOS/Android references, the
-reviewer and documenter agents, component review). **Upgrade only with the owner's OK** (other pipelines
-may run on it): back up `~/.claude/skills/impeccable`, then `npx impeccable install` (or build
-from `~/.claude/design-kit/vendor/impeccable`), then smoke-test one `audit`.
+## Impeccable (`/impeccable`, its own install)
+The kit does not install it. If `/impeccable` is missing: `npx impeccable install`, or in Claude Code
+`/plugin marketplace add pbakaus/impeccable` and then `/plugin`. If it is already there, **upgrade only with
+the owner's OK** (other work may rely on that version): back up `~/.claude/skills/impeccable` first, then smoke-test one `audit`.
 
 ## Taste Skill (vendored: `~/.claude/design-kit/vendor/taste-skill/skills/taste-skill`)
 Not installed on purpose: its Stop hook runs a gate on every finish, and its triggers overlap

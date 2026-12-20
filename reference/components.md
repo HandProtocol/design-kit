@@ -5,7 +5,7 @@ Eight libraries to borrow components from, checked 2026-12-11. Almost all are **
 purchase**, and check the licence column before using a component in client work.
 
 Most install the shadcn way (`npx shadcn@latest add @<registry>/<name>`, source copied into the project),
-so they fit React + Tailwind + shadcn projects. For plain-HTML pages, use **cinematicux** (GSAP, installed)
+so they fit React + Tailwind + shadcn projects. For plain-HTML pages, use **cinematicux** (GSAP, see [motion.md](motion.md))
 or the HTML/CSS versions on transitions.dev instead.
 
 | Library | Good for | Free tier | Licence (free) | Install / agent hook | Repo |

@@ -3,7 +3,10 @@
 Mobbin is a paid library of screenshots of real apps, organised by screen pattern and by flow.
 scout builds our own version from the web: any site, any flow, kept on this machine and browsable in one gallery.
 
-## Commands (`$K` = `~/.claude/skills/design-kit/scripts`; Bash needs `dangerouslyDisableSandbox: true`)
+## Commands
+
+`$K` is the kit's `scripts` folder (SKILL.md gives the path). First time: `$KIT/install.sh --playwright`.
+Open the gallery, `~/design-library/index.html`, with `open` on a Mac, `xdg-open` on Linux or `start` on Windows.
 
 ```bash
 node $K/scout.mjs capture <url> [--pages 8] [--widths 1440,390] [--tags a,b] [--name "label"]

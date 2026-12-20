@@ -7,14 +7,13 @@
 //   node getdesign.mjs use <brand> [--to <file>]   copy a brand's DESIGN.md into the project
 //                                            (default: design/reference/<brand>.DESIGN.md; never
 //                                            overwrites the project's own DESIGN.md unless --to says so)
-//   node getdesign.mjs update                git pull every vendored repo in the design kit
+//   node getdesign.mjs update                move the kit's tools to its tested versions (same as install.sh --update)
 import fs from 'node:fs';
 import path from 'node:path';
-import os from 'node:os';
-import { execSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
+import { KIT_DIR, VENDOR } from './lib/catalog.mjs';
 
-const KIT = process.env.DESIGN_KIT || path.join(os.homedir(), '.claude/design-kit/vendor');
-const ROOT = path.join(KIT, 'awesome-design-md');
+const ROOT = path.join(VENDOR, 'awesome-design-md');
 const DIR = path.join(ROOT, 'design-md');
 const [cmd, arg, ...rest] = process.argv.slice(2);
 const opt = (k) => { const i = rest.indexOf(`--${k}`); return i > -1 ? rest[i + 1] : null; };
@@ -47,7 +46,9 @@ function catalog() {
 const sw = (hex) => { const m = hex.match(/^#?([0-9a-f]{6})$/i); if (!m || !process.stdout.isTTY) return ''; const [r, g, b] = [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)); return `\x1b[48;2;${r};${g};${b}m   \x1b[0m`; };
 const find = (q) => { const c = catalog(); const s = q.toLowerCase(); return c.find((o) => o.slug.toLowerCase() === s || o.name.toLowerCase() === s) || c.find((o) => o.slug.toLowerCase().startsWith(s) || o.name.toLowerCase().startsWith(s)); };
 
-if (!fs.existsSync(DIR)) { console.error(`Library not found at ${DIR}. git clone --depth 1 https://github.com/VoltAgent/awesome-design-md ${ROOT}`); process.exit(1); }
+if (cmd === 'update') process.exit(spawnSync('bash', [path.join(KIT_DIR, 'install.sh'), '--update', ...(process.argv.includes('--latest') ? ['--latest'] : [])], { stdio: 'inherit' }).status ?? 1);
+
+if (!fs.existsSync(DIR)) { console.error(`The brand library is not installed yet. Run: ${path.join(KIT_DIR, 'install.sh')} --only brands`); process.exit(1); }
 
 if (cmd === 'list' || !cmd) {
   const q = (arg || '').toLowerCase(); let cat = '';
@@ -69,9 +70,4 @@ if (cmd === 'list' || !cmd) {
   const src = fs.readFileSync(path.join(DIR, o.slug, 'DESIGN.md'), 'utf8');
   fs.writeFileSync(to, `<!-- Reference design language: ${o.name}, from getdesign.md (VoltAgent/awesome-design-md, MIT). Borrow the system, never the brand: no logos, names, copy or signature artwork. -->\n${src}`);
   console.log(`wrote ${to}`);
-} else if (cmd === 'update') {
-  for (const d of fs.readdirSync(KIT)) {
-    const p = path.join(KIT, d); if (!fs.existsSync(path.join(p, '.git'))) continue;
-    try { console.log(`${d}: ${execSync('git pull --ff-only -q && git log -1 --format="%h %cs %s"', { cwd: p }).toString().trim()}`); } catch (e) { console.log(`${d}: pull failed (${String(e.message).split('\n')[0]})`); }
-  }
 } else { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 11).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); }

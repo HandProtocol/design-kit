@@ -1,0 +1,479 @@
+{
+  "about": "Every tool in the design kit: what it gives you, who it suits, what it needs and what it costs. install.sh, doctor.mjs and the docs read this file. Change a commit only after testing that version.",
+  "tested": "Commits tested between 2026-12-02 and 2026-12-13.",
+  "levels": {
+    "new": {
+      "name": "New to AI",
+      "means": "Never used Claude much. Plain words, one step at a time, free tools only unless asked."
+    },
+    "maker": {
+      "name": "Some experience",
+      "means": "Uses Claude already, not a trained designer. Choices explained, two or three options."
+    },
+    "pro": {
+      "name": "Pro designer or developer",
+      "means": "Knows the craft. Full control, every tool, design terms used freely."
+    }
+  },
+  "sets": {
+    "core": "Core",
+    "addon": "Add-ons",
+    "experimental": "Experimental: films in code"
+  },
+  "repos": {
+    "awesome-design-md": {
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "commit": "fcc70284932276d085f01ef9f83edde90b1258cb",
+      "mb": 2.5,
+      "licence": "MIT"
+    },
+    "site-clone": {
+      "url": "https://github.com/cth9191/site-clone",
+      "commit": "f01d396b64afa07870c6fc6757a35b92993791e2",
+      "mb": 0.7,
+      "licence": "MIT",
+      "links": {
+        "clone-site": "skills/clone-site",
+        "dom-clone": "skills/dom-clone",
+        "shader-extract": "skills/shader-extract",
+        "remix-site": "skills/remix-site"
+      }
+    },
+    "awwwards-jury": {
+      "url": "https://github.com/juliobsz/skills",
+      "commit": "65131d38dc5206b7cac77464fe98b40137d1a5fc",
+      "mb": 1.6,
+      "licence": "MIT",
+      "links": {
+        "jury": "jury"
+      }
+    },
+    "taste-skill": {
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "mb": 37.3,
+      "licence": "MIT"
+    },
+    "hallmark": {
+      "url": "https://github.com/Nutlope/hallmark",
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "mb": 66.1,
+      "licence": "MIT"
+    },
+    "oil-motion": {
+      "url": "https://github.com/oil-oil/oil-motion",
+      "commit": "ac8e5a945ea7b0835066250952ba976b15044c85",
+      "mb": 3.5,
+      "licence": "MIT"
+    },
+    "animate": {
+      "url": "https://github.com/cth9191/animate",
+      "commit": "7e5eb56feb2dd573f890e1b7b34748af43d58263",
+      "mb": 9.7,
+      "licence": "MIT"
+    },
+    "impeccable": {
+      "url": "https://github.com/pbakaus/impeccable",
+      "commit": "b5394650b94dbf5e6d03baa8765070bff6aa8d86",
+      "mb": 97.7,
+      "licence": "Apache-2.0"
+    },
+    "chrome-devtools-mcp": {
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "commit": "df9c2410fd016eb67514afb07f5b2d8c548b6cc7",
+      "mb": 15.2,
+      "licence": "Apache-2.0",
+      "licenceNote": "Apache-2.0 at this commit; newer releases are BSD-3-Clause"
+    },
+    "modern-web-guidance": {
+      "url": "https://github.com/GoogleChrome/modern-web-guidance",
+      "commit": "583b65a74d801452949eee62242c1e432b804b1e",
+      "mb": 2.5,
+      "licence": "Apache-2.0"
+    },
+    "gemini-demolab": {
+      "url": "https://github.com/google-gemini/demolab",
+      "commit": "482f4ef68d6faf4daca4443aca7a63d073f8f21d",
+      "mb": 0.2,
+      "licence": "Apache-2.0"
+    },
+    "stitch-skills": {
+      "url": "https://github.com/google-labs-code/stitch-skills",
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "mb": 0.6,
+      "licence": "Apache-2.0"
+    },
+    "design-md-spec": {
+      "url": "https://github.com/google-labs-code/design.md",
+      "commit": "a99ad1464276ee11fdf0ee875db579304eeed0e5",
+      "mb": 0.9,
+      "licence": "Apache-2.0"
+    },
+    "cinecode": {
+      "url": "https://github.com/sarpstar/cinecode",
+      "commit": "610a8504f8348475ba788082deb576d3ea28348b",
+      "mb": 15.9,
+      "licence": "MIT"
+    },
+    "every-frame-is-code": {
+      "url": "https://github.com/kiselas/every-frame-is-code",
+      "commit": "603357f9fc280c8dbd8f67e4f43636857e8427be",
+      "mb": 10.7,
+      "licence": "MIT"
+    },
+    "marketing-videos": {
+      "url": "https://github.com/sub-level/marketing-videos",
+      "commit": "696073f596079c137cb8dffa00c4bb56dc508308",
+      "mb": 0.3,
+      "licence": "MIT"
+    },
+    "cinematic-video-skill": {
+      "url": "https://github.com/mylxsw/cinematic-video-skill",
+      "commit": "0fbcccc997f594352dfca1c82cafd389667a264a",
+      "mb": 0.2,
+      "licence": "MIT"
+    },
+    "video-motion-craft": {
+      "url": "https://github.com/vibegameengine/video-motion-craft",
+      "commit": "c17ab30ee376379c84d84315b886ae4282d7a96c",
+      "mb": 0.2,
+      "licence": "MIT"
+    },
+    "escapement": {
+      "url": "https://github.com/Leonxlnx/escapement",
+      "commit": "02cf7a489e10975f6e18ab3af68d103758220b36",
+      "mb": 2.4,
+      "licence": "MIT"
+    },
+    "openaeo": {
+      "url": "https://github.com/wespreadjam/openaeo",
+      "commit": "c2ceed6613c58da37aea4b5e1e4df97f8fb3d659",
+      "mb": 0.3,
+      "licence": "MIT"
+    }
+  },
+  "tools": [
+    {
+      "id": "brands",
+      "name": "Brand looks",
+      "gives": "Design files for 84 known brands, to borrow a style from",
+      "level": "new",
+      "set": "core",
+      "cost": "free",
+      "needs": [
+        "repo:awesome-design-md"
+      ],
+      "read": "reference/design-md.md"
+    },
+    {
+      "id": "scout",
+      "name": "Scout",
+      "gives": "Pictures of any website on a computer and a phone, with its colours and type measured",
+      "level": "new",
+      "set": "core",
+      "cost": "free",
+      "needs": [
+        "browser"
+      ],
+      "read": "reference/scout.md"
+    },
+    {
+      "id": "jury",
+      "name": "Jury",
+      "gives": "An honest score for a website, with what to fix first",
+      "level": "new",
+      "set": "core",
+      "cost": "free",
+      "needs": [
+        "repo:awwwards-jury",
+        "browser",
+        "link:jury"
+      ],
+      "read": "reference/jury.md"
+    },
+    {
+      "id": "improve",
+      "name": "Impeccable",
+      "gives": "Makes a site you already have better, one piece at a time",
+      "level": "new",
+      "set": "addon",
+      "cost": "free",
+      "needs": [
+        "skill:impeccable"
+      ],
+      "read": "reference/builders.md",
+      "setup": "npx impeccable install"
+    },
+    {
+      "id": "clone",
+      "name": "Clone and remix",
+      "gives": "Shows how a site is built, then rebuilds the idea as your own",
+      "level": "maker",
+      "set": "core",
+      "cost": "free",
+      "needs": [
+        "repo:site-clone",
+        "browser",
+        "link:clone-site"
+      ],
+      "read": "reference/clone.md"
+    },
+    {
+      "id": "photo-layers",
+      "name": "Photo layers",
+      "gives": "Splits one photo into layers that move as you scroll",
+      "level": "maker",
+      "set": "addon",
+      "cost": "paid",
+      "needs": [
+        "repo:gemini-demolab",
+        "pkg:nano-banana",
+        "key:GEMINI_API_KEY"
+      ],
+      "read": "reference/layered-scroll.md",
+      "note": "one paid Google image call per layer; it shows the plan first and spends nothing until told to"
+    },
+    {
+      "id": "taste",
+      "name": "Taste Skill",
+      "gives": "Builds a new site led by real photographs",
+      "level": "maker",
+      "set": "addon",
+      "cost": "free",
+      "needs": [
+        "repo:taste-skill",
+        "node22",
+        "chrome"
+      ],
+      "read": "reference/builders.md"
+    },
+    {
+      "id": "hallmark",
+      "name": "Hallmark",
+      "gives": "Builds a new site from a catalogue of 50 themes",
+      "level": "maker",
+      "set": "addon",
+      "cost": "free",
+      "needs": [
+        "repo:hallmark"
+      ],
+      "read": "reference/builders.md"
+    },
+    {
+      "id": "gemini-design",
+      "name": "Gemini Frontend Design",
+      "gives": "Builds a new site with one look carried all the way through",
+      "level": "maker",
+      "set": "addon",
+      "cost": "free",
+      "needs": [
+        "repo:gemini-demolab"
+      ],
+      "read": "reference/google.md"
+    },
+    {
+      "id": "ai-search",
+      "name": "OpenAEO",
+      "gives": "Checks how a business shows up when people ask ChatGPT and other AI",
+      "level": "maker",
+      "set": "addon",
+      "cost": "free",
+      "needs": [
+        "repo:openaeo",
+        "cmd:python3"
+      ],
+      "read": "reference/aeo.md",
+      "note": "asking Claude its 25 to 30 questions uses your Claude allowance"
+    },
+    {
+      "id": "awwwards",
+      "name": "Awwwards builder",
+      "gives": "Builds a showpiece site, checked by the jury",
+      "level": "pro",
+      "set": "core",
+      "cost": "free",
+      "needs": [
+        "repo:awwwards-jury",
+        "browser"
+      ],
+      "read": "reference/builders.md"
+    },
+    {
+      "id": "devtools",
+      "name": "Chrome DevTools",
+      "gives": "Tests speed, accessibility and errors in real Chrome",
+      "level": "pro",
+      "set": "addon",
+      "cost": "free",
+      "needs": [
+        "cmd:chrome-devtools"
+      ],
+      "read": "reference/google.md",
+      "setup": "npm i -g chrome-devtools-mcp"
+    },
+    {
+      "id": "web-guidance",
+      "name": "Modern Web Guidance",
+      "gives": "Current ways to build dialogs, forms, dark mode and more",
+      "level": "pro",
+      "set": "addon",
+      "cost": "free",
+      "needs": [
+        "node22",
+        "skill:modern-web-guidance"
+      ],
+      "read": "reference/google.md",
+      "setup": "npx modern-web-guidance@latest install"
+    },
+    {
+      "id": "codebase-design",
+      "name": "Stitch extract and design.md lint",
+      "gives": "Writes a DESIGN.md from your code, and checks one for mistakes",
+      "level": "pro",
+      "set": "addon",
+      "cost": "free",
+      "needs": [
+        "repo:stitch-skills",
+        "repo:design-md-spec"
+      ],
+      "read": "reference/google.md"
+    },
+    {
+      "id": "oil-motion",
+      "name": "Oil Motion",
+      "gives": "Video that plays as you scroll or move the cursor",
+      "level": "pro",
+      "set": "addon",
+      "cost": "free",
+      "needs": [
+        "repo:oil-motion",
+        "cmd:python3",
+        "cmd:ffmpeg"
+      ],
+      "read": "reference/motion.md",
+      "note": "free with your own footage; making new footage with AI is paid"
+    },
+    {
+      "id": "animate",
+      "name": "Animate",
+      "gives": "Short animations drawn in code and saved as video",
+      "level": "pro",
+      "set": "addon",
+      "cost": "free",
+      "needs": [
+        "repo:animate",
+        "browser",
+        "cmd:ffmpeg"
+      ],
+      "read": "reference/motion.md"
+    },
+    {
+      "id": "components",
+      "name": "Component libraries",
+      "gives": "Where to borrow React buttons, charts, dashboards and effects",
+      "level": "pro",
+      "set": "addon",
+      "cost": "free",
+      "needs": [],
+      "read": "reference/components.md",
+      "note": "free tiers first; some have paid upgrades"
+    },
+    {
+      "id": "profile",
+      "name": "Private profile",
+      "gives": "Keeps your own apps, clients and voice rules out of the public kit",
+      "level": "pro",
+      "set": "core",
+      "cost": "free",
+      "needs": [],
+      "read": "reference/profile.md"
+    },
+    {
+      "id": "cinecode",
+      "name": "Cinecode",
+      "gives": "Short films, ads and music videos made in code",
+      "level": "pro",
+      "set": "experimental",
+      "cost": "free",
+      "needs": [
+        "repo:cinecode",
+        "node22",
+        "cmd:python3",
+        "cmd:ffmpeg",
+        "chrome"
+      ],
+      "read": "reference/video.md"
+    },
+    {
+      "id": "every-frame",
+      "name": "Every Frame Is Code",
+      "gives": "Motion graphics and explainers, frame by frame",
+      "level": "pro",
+      "set": "experimental",
+      "cost": "free",
+      "needs": [
+        "repo:every-frame-is-code",
+        "cmd:ffmpeg",
+        "chrome"
+      ],
+      "read": "reference/video.md"
+    },
+    {
+      "id": "launch-films",
+      "name": "Marketing Videos",
+      "gives": "Product launch films in Remotion",
+      "level": "pro",
+      "set": "experimental",
+      "cost": "paid",
+      "needs": [
+        "repo:marketing-videos",
+        "cmd:ffmpeg"
+      ],
+      "read": "reference/video.md",
+      "note": "the code-only parts are free; its AI footage is paid"
+    },
+    {
+      "id": "cinematic",
+      "name": "Cinematic Video",
+      "gives": "A fact-checked film with its own music",
+      "level": "pro",
+      "set": "experimental",
+      "cost": "free",
+      "needs": [
+        "repo:cinematic-video-skill",
+        "cmd:ffmpeg",
+        "cmd:python3",
+        "cmd:uv"
+      ],
+      "read": "reference/video.md"
+    },
+    {
+      "id": "motion-craft",
+      "name": "Video Motion Craft",
+      "gives": "Why a video looks cheap and how to fix it; edits real footage",
+      "level": "pro",
+      "set": "experimental",
+      "cost": "free",
+      "needs": [
+        "repo:video-motion-craft",
+        "cmd:ffmpeg"
+      ],
+      "read": "reference/video.md"
+    },
+    {
+      "id": "blender-film",
+      "name": "Escapement",
+      "gives": "A worked example of a film made in Blender",
+      "level": "pro",
+      "set": "experimental",
+      "cost": "free",
+      "needs": [
+        "repo:escapement",
+        "cmd:blender",
+        "cmd:ffmpeg"
+      ],
+      "read": "reference/video.md",
+      "note": "its own steps are written for Windows"
+    }
+  ]
+}

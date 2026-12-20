@@ -1,4 +1,4 @@
-// Self-test for scripts/unstack.mjs: run with `node --test tests/`. Offline: synthetic images and
+// Self-test for scripts/unstack.mjs: run with `node --test`. Offline: synthetic images and
 // --raw layers only, never the image API. Skips when the pipeline's sharp is not installed.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

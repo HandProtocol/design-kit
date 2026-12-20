@@ -20,7 +20,7 @@ to the brief.** A cafe, a clinic or a land project gets photographs and type, no
   share its background, type and accent.
 - **Pick before you build.** A concept costs a few credits, and building six sections to throw five away costs far more.
 - Then hand over the picked images in one line: *"Build this page to match these images, single HTML with
-  three.js. Verify against the images until it matches."* Pair it with a check: `/cook` or the jury.
+  three.js. Verify against the images until it matches."* Pair it with a check: the jury.
 - **Logos:** don't keep a mark the agent draws in code. Generate a few marks as transparent PNGs, pick one,
   trace it to SVG (potrace or vtracer), and check the SVG by eye.
 - Where the ideas come from: Mobbin (real product screens; it has a Claude connector, paid), Awwwards and
@@ -43,7 +43,7 @@ to the brief.** A cafe, a clinic or a land project gets photographs and type, no
 - A screenshot plus five words beats a paragraph (*"bento layout, like hero"*).
 - Refine one element at a time: *"only this card should be liquid glass"*. When it's right, do the next one.
 - **Score loops:** *"continue until 9.5/10, work for 3 more hours"*, with a second agent as the judge. A
-  self-score isn't blind (Rule 5). Use `/cook` for long loops and `/jury` for the final score.
+  self-score isn't blind (Rule 5). Use `/jury` for the final score.
 - **His type and colour recipe** (a starting point to write into DESIGN.md):
   - One font family, two weights, plus its mono for small labels. Try something other than Inter first.
   - Thin headings (weight about 400) with tight tracking ("tight, not tightest"). Nothing smaller than 11px.

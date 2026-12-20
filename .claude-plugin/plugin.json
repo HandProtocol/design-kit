@@ -1,0 +1,11 @@
+{
+  "name": "design-kit",
+  "version": "1.0.0",
+  "description": "A design toolbox for Claude Code: borrow a known look, capture and score sites, build pages, photo layers, films in code.",
+  "author": { "name": "HAND Protocol" },
+  "homepage": "https://github.com/HandProtocol/design-kit",
+  "repository": "https://github.com/HandProtocol/design-kit",
+  "license": "MIT",
+  "keywords": ["design", "design-system", "website", "screenshots", "motion"],
+  "skills": ["."]
+}

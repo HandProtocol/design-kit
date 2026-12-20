@@ -1,12 +1,13 @@
 # Google's design and testing tools
 
 Added 2026-12-08 from "Google's New Way Of Designing Using Claude Code Is Actually Insane" (AI LABS, 2026-12-08).
-All five repos are Apache-2.0 and vendored in `~/.claude/design-kit/vendor/` (pinned in `install.sh`).
+All five are Apache-2.0 at the versions in `catalog.json` (Chrome DevTools moved to BSD-3-Clause in later releases).
+`install.sh --only gemini-design` or `--only codebase-design` fetches the vendored ones into `~/.claude/design-kit/vendor/`.
 
 | Tool | What it is for | Installed how |
 |---|---|---|
 | **Chrome DevTools MCP + CLI** | Test a site in real Chrome: speed (LCP, CLS, INP) on a throttled phone, Lighthouse (accessibility, best practices, SEO), console errors, network, screenshots, clicks | `npm i -g chrome-devtools-mcp` (CLI `chrome-devtools`); MCP `chrome-devtools` at user scope with `--no-usage-statistics`; skills `chrome-devtools-cli`, `debug-optimize-lcp`, `a11y-debugging` in `~/.claude/skills/` |
-| **Modern Web Guidance** | 200+ current guides from the Chrome team (with Edge and Firefox): dialogs, forms, dark mode, view transitions, Core Web Vitals, accessibility. Look a pattern up before writing it from memory | skill `modern-web-guidance` in `~/.claude/skills/`; runs `npx -y modern-web-guidance@latest search "<query>"` |
+| **Modern Web Guidance** | 200+ current guides from the Chrome team (with Edge and Firefox): dialogs, forms, dark mode, view transitions, Core Web Vitals, accessibility. Look a pattern up before writing it from memory | `npx modern-web-guidance@latest install` (Node 22+); then it runs `npx -y modern-web-guidance@latest search "<query>"` |
 | **Gemini Frontend Design** | Picks one look from what the site is about and carries it through type, colour, pictures and motion; bans the usual AI tells; screenshots its own work on a laptop and a phone | vendored only: `vendor/gemini-demolab/skills/gemini-frontend-design/SKILL.md`. Read it and follow it for a new site. Every test site came out with the same huge headline and font, so steer it with the brand |
 | **extract-design-md** (Stitch) | Writes a DESIGN.md from a codebase or a live URL; marks what it cannot see as unknown | vendored only: `vendor/stitch-skills/plugins/stitch-design/skills/extract-design-md/SKILL.md`. Our `scout.mjs` already measures live sites; use this for a codebase |
 | **design.md lint** | Checks a DESIGN.md: contrast of text on its background, a missing main colour, broken references | `npx -y @google/design.md lint DESIGN.md`; `diff A.md B.md` compares two |
@@ -38,5 +39,5 @@ Targets: LCP under 2.5 s on the throttled phone, CLS under 0.1, no console error
 ## Where it fits with the rest of the kit
 
 - **/jury** scores the look blind; DevTools measures speed and correctness. Run both before calling a page done.
-- **Before writing UI**, the `modern-web-guidance` skill looks the pattern up. It is installed and triggers on its own. In a project's CLAUDE.md, the video's two lines make it a habit: "Before writing HTML, CSS or client-side JS, search modern-web-guidance for the pattern. Follow its guide over training memory."
+- **Before writing UI**, the `modern-web-guidance` skill looks the pattern up. Once installed, it triggers on its own. In a project's CLAUDE.md, the video's two lines make it a habit: "Before writing HTML, CSS or client-side JS, search modern-web-guidance for the pattern. Follow its guide over training memory."
 - **Gemini Frontend Design** sits beside Taste Skill and Hallmark as a third builder for new sites. It is not installed, so it does not fight `/impeccable` over triggers.

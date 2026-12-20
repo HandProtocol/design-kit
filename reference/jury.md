@@ -1,12 +1,12 @@
-# /jury on this machine
+# /jury
 
-The jury skill is linked as `/jury` (`~/.claude/skills/jury` → vendored `awwwards-jury/jury`). Its
-`SKILL.md` is the workflow; this page is just the local wiring.
+`$KIT/install.sh --only jury --link-skills --playwright` sets it up: `/jury` links to the vendored
+`awwwards-jury/jury`. Its `SKILL.md` is the workflow; this page is the wiring.
 
 - **Playwright** resolves from the working directory, so run the scripts from `~/.cache/design-kit`
-  (its `node_modules/playwright` links to gstack's copy, whose Chromium is downloaded).
+  (made by `install.sh --playwright`).
 - **No sandbox:** `browser.mjs` in the vendored repo is patched (`--no-sandbox`, `chromiumSandbox: false`;
-  `git -C ~/.claude/design-kit/vendor/awwwards-jury diff` shows it). A `getdesign.mjs update` that conflicts: re-apply it with `./install.sh --patch` (the script explains what the patch does).
+  `git -C ~/.claude/design-kit/vendor/awwwards-jury diff` shows it). `install.sh --update` takes it off, updates and puts it back; `install.sh` explains what it does.
   The Bash call needs `dangerouslyDisableSandbox: true`.
 - **axe-core** comes from a pinned CDN copy checked against its sha384 (no install needed).
 - **Evidence** goes to `~/design-library/_jury/<host>/` (shots/, audit.txt, scorecard.md), not into a repo.

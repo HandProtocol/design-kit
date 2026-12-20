@@ -1,6 +1,7 @@
 # Clone and remix (cth9191/site-clone)
 
-Linked as skills: `/clone-site`, `/remix-site` (+ internal `dom-clone`, `shader-extract`), from
+Set up with `$KIT/install.sh --only clone --link-skills --playwright`. That links `/clone-site`, `/remix-site`
+(+ internal `dom-clone`, `shader-extract`), from
 `~/.claude/design-kit/vendor/site-clone/skills/`.
 
 `/clone-site <url>` measures the live page in a real browser (surface-map, motion-probe, tokens-probe),
@@ -15,4 +16,4 @@ re-skin with our brand → three directions (subtle/medium/big) → tweak panel.
 - Full clones only as a **private template** for a remix, kept outside the repo (`~/design-library/clones/`).
   What ships is the remix: our structure choices, the client's copy, photos and colours. Never the original's
   copy, images, logo or signature effect (same rule as Taste Skill's "Never" list).
-- The probes need a browser tool; on this machine use Playwright with `--no-sandbox` (see `scripts/lib/browser.mjs`).
+- The probes need a browser tool; use Playwright with `--no-sandbox` (see `scripts/lib/browser.mjs`).
